@@ -1,0 +1,1820 @@
+<!DOCTYPE html>
+<html lang="sq" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terminal Financiare | S&P 500, Commodities, Crypto & High-Growth US</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            terminal: {
+              bg: '#090d16',
+              surface: '#0f1623',
+              card: '#131c2e',
+              hover: '#1a253b',
+              border: '#1e293b',
+              accent: '#3b82f6',
+              green: '#10b981',
+              red: '#ef4444',
+              amber: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090d16;
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+    }
+    /* Custom Scrollbar for institutional look */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    .sticky-col-1 {
+      position: sticky;
+      left: 0;
+      z-index: 15;
+    }
+    .sticky-col-2 {
+      position: sticky;
+      left: 52px;
+      z-index: 15;
+    }
+    @media (max-width: 640px) {
+      .sticky-col-2 {
+        position: static;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-blue-500/30 selection:text-blue-200">
+
+  <!-- Top Navigation & Market Ticker Bar -->
+  <header class="sticky top-0 z-30 bg-[#090d16]/95 backdrop-blur-md border-b border-slate-800/80">
+    <!-- Mini Live Macro Strip -->
+    <div class="bg-[#060911] border-b border-slate-800/60 px-4 py-1.5 text-[11px] font-mono overflow-x-auto whitespace-nowrap">
+      <div class="max-w-[1600px] mx-auto flex items-center justify-between gap-6">
+        <div class="flex items-center gap-5">
+          <span class="flex items-center gap-1.5 text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <strong class="text-slate-200">NYSE / NASDAQ</strong> TREGU AKTIV
+          </span>
+          <span class="text-slate-400">S&P 500: <span class="text-slate-100 font-semibold">6,892.40</span> <span class="text-emerald-400">+0.68%</span></span>
+          <span class="text-slate-400">NASDAQ 100: <span class="text-slate-100 font-semibold">24,185.10</span> <span class="text-emerald-400">+0.92%</span></span>
+          <span class="text-slate-400">GOLD (XAU): <span class="text-slate-100 font-semibold">$2,945.80</span> <span class="text-emerald-400">+0.45%</span></span>
+          <span class="text-slate-400">BTC/USD: <span class="text-slate-100 font-semibold">$104,820</span> <span class="text-emerald-400">+2.14%</span></span>
+          <span class="text-slate-400">US 10Y YIELD: <span class="text-slate-100 font-semibold">4.12%</span> <span class="text-rose-400">-0.03</span></span>
+        </div>
+        <div class="text-slate-500 hidden md:block">
+          Të dhënat historike IPO / Listim & Market Cap • Terminal Shqip
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Brand & Navigation Tabs -->
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 py-3.5">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <!-- Brand -->
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-700 flex items-center justify-center shadow-lg shadow-blue-900/30 border border-blue-400/20">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
+              </svg>
+            </div>
+            <div>
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                APEX MARKETS
+                <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30 font-semibold">PRO TERMINAL</span>
+              </h1>
+              <p class="text-xs text-slate-400">Analizë Institucionale • Historiku nga dita e listimit në NYSE/NASDAQ</p>
+            </div>
+          </div>
+
+          <!-- Watchlist Filter Quick Toggle (Mobile) -->
+          <button id="mobileWatchlistBtn" onclick="toggleWatchlistOnly()" class="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-medium text-slate-200">
+            <span class="text-amber-400">★</span>
+            <span id="mobileWatchCount">0</span>
+          </button>
+        </div>
+
+        <!-- 4 Main Category Tabs -->
+        <nav class="flex items-center gap-1.5 bg-[#0f1623] p-1.5 rounded-2xl border border-slate-800/90 overflow-x-auto">
+          <button onclick="switchTab('sp500')" id="tab-sp500" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-blue-600 text-white shadow-md shadow-blue-900/30">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 21h19.5m-18-18v18m10.5-18v18m6-13.5V21M6.75 6.75h.75m-.75 3h.75m-.75 3h.75m3-6h.75m-.75 3h.75m-.75 3h.75M6.75 21v-3.375c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21M3 3h12m-.75 4.5H21m-3.75 3.75h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008zm0 3h.008v.008h-.008v-.008z"/></svg>
+            <span>S&P 500</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-white/15 font-mono">500</span>
+          </button>
+
+          <button onclick="switchTab('commodities')" id="tab-commodities" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
+            <span>Commodities</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-slate-800 text-slate-300 font-mono">24</span>
+          </button>
+
+          <button onclick="switchTab('crypto')" id="tab-crypto" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60">
+            <svg class="w-4 h-4 text-purple-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span>Crypto</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-slate-800 text-slate-300 font-mono">30</span>
+          </button>
+
+          <button onclick="switchTab('highgrowth')" id="tab-highgrowth" class="tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
+            <span>High-Growth US</span>
+            <span class="px-1.5 py-0.5 text-[10px] rounded-md bg-emerald-500/20 text-emerald-300 font-mono">32</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- KPI Summary Cards -->
+    <section id="kpiCards" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+      <!-- Dynamically populated -->
+    </section>
+
+    <!-- Controls & Filter Bar -->
+    <section class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4 shadow-xl shadow-black/20 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Search Input -->
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Kërko sipas simbolit (p.sh. LLY, AAPL, BTC, XAU) ose emrit..."
+            class="w-full pl-10 pr-9 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition-all"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white text-xs">✕</button>
+        </div>
+
+        <!-- Secondary Filters & Actions -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <!-- Exchange Filter (shown for S&P 500 & High Growth) -->
+          <select id="exchangeFilter" onchange="handleExchangeFilter(this.value)" class="px-3 py-2.5 bg-[#090d16] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-blue-500">
+            <option value="ALL">Bursa: Të gjitha</option>
+            <option value="NYSE">Vetëm NYSE</option>
+            <option value="NASDAQ">Vetëm NASDAQ</option>
+          </select>
+
+          <!-- Watchlist Toggle -->
+          <button id="watchlistToggleBtn" onclick="toggleWatchlistOnly()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-[#090d16] border border-slate-700/80 hover:border-amber-500/50 text-xs sm:text-sm font-medium text-slate-300 transition-all">
+            <span id="watchlistStarIcon" class="text-slate-400">★</span>
+            <span>Të Preferuarat</span>
+            <span id="watchlistBadge" class="px-1.5 py-0.5 text-[11px] rounded-md bg-slate-800 text-slate-300 font-mono">0</span>
+          </button>
+
+          <!-- Export CSV -->
+          <button onclick="exportCurrentCSV()" class="flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-800/90 hover:bg-slate-700 border border-slate-700 text-xs sm:text-sm font-medium text-slate-200 transition-all">
+            <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3"/>
+            </svg>
+            <span>Eksporto CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Category Pills -->
+      <div class="flex items-center justify-between gap-4 pt-1 border-t border-slate-800/70">
+        <div id="categoryPills" class="flex items-center gap-1.5 overflow-x-auto py-1">
+          <!-- Populated dynamically per tab -->
+        </div>
+        <div id="resultCounter" class="text-xs text-slate-400 font-mono whitespace-nowrap hidden sm:block">
+          Duke shfaqur 0 asete
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Data Table Container -->
+    <section class="bg-[#0f1623] border border-slate-800/90 rounded-2xl shadow-2xl shadow-black/30 overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead id="tableHead" class="bg-[#131c2e] border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400 font-semibold select-none">
+            <!-- Dynamic table headers -->
+          </thead>
+          <tbody id="tableBody" class="divide-y divide-slate-800/60 text-sm">
+            <!-- Dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="hidden py-16 px-4 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-slate-800/80 mx-auto flex items-center justify-center text-slate-400 mb-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+        </div>
+        <h3 class="text-base font-semibold text-slate-200">Nuk u gjet asnjë aset me këto filtra</h3>
+        <p class="text-xs text-slate-400 mt-1">Provo të ndryshosh fjalën kyçe, kategorinë ose filtro të gjitha bursat.</p>
+        <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-xs font-semibold text-white transition-all">
+          Rikthe të gjitha filtrat
+        </button>
+      </div>
+
+      <!-- Pagination Footer -->
+      <div id="paginationBar" class="bg-[#131c2e]/80 border-t border-slate-800 px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+        <div class="flex items-center gap-3">
+          <span>Rreshta për faqe:</span>
+          <select id="pageSizeSelect" onchange="changePageSize(this.value)" class="bg-[#090d16] border border-slate-700 rounded-lg px-2.5 py-1.5 text-slate-200 font-mono focus:outline-none focus:border-blue-500">
+            <option value="25">25</option>
+            <option value="50" selected>50</option>
+            <option value="100">100</option>
+            <option value="500">Të gjitha (500)</option>
+          </select>
+          <span id="paginationInfo" class="font-mono text-slate-300">1 - 50 nga 500</span>
+        </div>
+
+        <div class="flex items-center gap-1.5" id="paginationButtons">
+          <!-- Page buttons -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Detailed Asset Inspection Modal / Drawer -->
+  <div id="detailModal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeModal()" class="absolute inset-0 bg-black/75 backdrop-blur-sm transition-opacity"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-3 sm:p-6 pointer-events-none">
+      <div class="bg-[#0f1623] border border-slate-700/90 rounded-3xl w-full max-w-3xl max-h-[90vh] overflow-y-auto shadow-2xl pointer-events-auto">
+        <!-- Modal Header -->
+        <div class="sticky top-0 z-20 bg-[#0f1623]/95 backdrop-blur-md px-6 py-4 border-b border-slate-800 flex items-start justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div id="modalBadge" class="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-600/30 to-indigo-600/30 border border-blue-500/30 flex items-center justify-center font-mono font-bold text-base text-blue-300">
+              LLY
+            </div>
+            <div>
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 id="modalTitle" class="text-lg sm:text-xl font-bold text-white">Eli Lilly and Company</h2>
+                <span id="modalExchange" class="px-2 py-0.5 text-[11px] font-mono rounded-md bg-slate-800 text-slate-300 border border-slate-700">NYSE: LLY</span>
+                <span id="modalCategory" class="px-2.5 py-0.5 text-[11px] font-medium rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">Healthcare</span>
+              </div>
+              <p id="modalSubtitle" class="text-xs text-slate-400 mt-0.5">Listuar në bursë që nga viti 1952 • Komponent i S&P 500</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="modalStarBtn" onclick="toggleModalWatchlist()" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-all" title="Shto në të preferuarat">
+              ★
+            </button>
+            <button onclick="closeModal()" class="p-2.5 rounded-xl bg-slate-800/80 hover:bg-rose-500/20 hover:text-rose-300 border border-slate-700 text-slate-300 transition-all">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Modal Body -->
+        <div class="p-6 space-y-6">
+          <!-- Price & All-Time Highlight Banner -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="bg-[#090d16] border border-slate-800 rounded-2xl p-4">
+              <span class="text-xs text-slate-400">Çmimi Aktual</span>
+              <div class="flex items-baseline gap-2.5 mt-1">
+                <span id="modalPrice" class="text-2xl font-bold font-mono text-white">$842.50</span>
+                <span id="modalChange24h" class="text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400">+1.45%</span>
+              </div>
+            </div>
+
+            <div class="bg-[#090d16] border border-slate-800 rounded-2xl p-4">
+              <span class="text-xs text-slate-400" id="modalIpoLabel">Çmimi në Ditën e Listimit (IPO)</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="modalIpoPrice" class="text-2xl font-bold font-mono text-slate-200">$0.42</span>
+                <span id="modalIpoDate" class="text-xs font-mono text-slate-400">(1952)</span>
+              </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-emerald-950/40 to-[#090d16] border border-emerald-500/30 rounded-2xl p-4">
+              <span class="text-xs text-emerald-300/90" id="modalAllTimeLabel">Rritja Totale që nga Listimi</span>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span id="modalAllTimeReturn" class="text-2xl font-bold font-mono text-emerald-400">+200,495%</span>
+                <span id="modalCagr" class="text-xs font-mono text-emerald-300/80">10.9% / vit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historical Trajectory Chart (SVG) -->
+          <div class="bg-[#090d16] border border-slate-800 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300">Kurba Historike e Performancës (Nga Listimi deri Sot)</h4>
+                <p class="text-[11px] text-slate-500">Simulim i trajektores afatgjatë bazuar në çmimin e listimit dhe vlerën aktuale</p>
+              </div>
+              <span id="modalChartBadge" class="text-xs font-mono px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-400 border border-blue-500/20">ALL-TIME TREND</span>
+            </div>
+            <div id="modalChartContainer" class="w-full h-44">
+              <!-- SVG chart injected here -->
+            </div>
+          </div>
+
+          <!-- Detailed Metrics Grid -->
+          <div id="modalMetricsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <!-- Populated dynamically -->
+          </div>
+
+          <!-- Description / Institutional Note -->
+          <div class="bg-[#131c2e]/70 border border-slate-800 rounded-2xl p-4">
+            <h4 class="text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">Përmbledhje & Profili i Asetit</h4>
+            <p id="modalDescription" class="text-xs sm:text-sm text-slate-300 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="bg-slate-900 border border-slate-700 text-slate-100 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-medium">
+      <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+      <span id="toastMessage">Mesazh</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. BAZA E TË DHËNAVE (500 KOMPANI S&P 500 + COMMODITIES + CRYPTO + HIGH-GROWTH)
+    // =========================================================================
+
+    // Kompanitë kryesore të S&P 500 me të dhëna reale historike nga dita e listimit në NYSE/NASDAQ
+    const TOP_SP500_DATA = [
+      { sym: "AAPL", name: "Apple Inc.", ex: "NASDAQ", cat: "Technology", price: 248.40, chg: 1.12, mcap: 3760, ipoYear: 1980, ipoDate: "12 Dhj 1980", ipoPrice: 0.10, pe: 34.2, desc: "Gjiganti global i teknologjisë dhe pajisjeve elektronike (iPhone, Mac, Services). Që nga IPO-ja në dhjetor 1980 me çmim të rregulluar ~$0.10, është shndërruar në kompaninë më me vlerë në botë." },
+      { sym: "NVDA", name: "NVIDIA Corporation", ex: "NASDAQ", cat: "Technology", price: 146.80, chg: 2.85, mcap: 3590, ipoYear: 1999, ipoDate: "22 Jan 1999", ipoPrice: 0.04, pe: 48.5, desc: "Lideri absolut në çipat GPU dhe infrastrukturën e Inteligjencës Artificiale (AI). Një nga aksionet me performancën më të lartë në historinë e NASDAQ." },
+      { sym: "MSFT", name: "Microsoft Corporation", ex: "NASDAQ", cat: "Technology", price: 452.10, chg: 0.74, mcap: 3360, ipoYear: 1986, ipoDate: "13 Mar 1986", ipoPrice: 0.10, pe: 35.1, desc: "Dominuese në softuerin e biznesit, cloud computing (Azure) dhe zgjidhjet AI enterprise." },
+      { sym: "AMZN", name: "Amazon.com Inc.", ex: "NASDAQ", cat: "Consumer Discretionary", price: 224.60, chg: 1.54, mcap: 2360, ipoYear: 1997, ipoDate: "15 Maj 1997", ipoPrice: 0.075, pe: 41.8, desc: "Lider botëror në e-commerce dhe infrastrukturë cloud përmes Amazon Web Services (AWS)." },
+      { sym: "GOOGL", name: "Alphabet Inc. (Class A)", ex: "NASDAQ", cat: "Communication Services", price: 192.30, chg: 0.91, mcap: 2340, ipoYear: 2004, ipoDate: "19 Gus 2004", ipoPrice: 2.50, pe: 24.6, desc: "Kompania mëmë e Google, YouTube, Android dhe Google Cloud, me dominim në kërkim dhe AI." },
+      { sym: "META", name: "Meta Platforms Inc.", ex: "NASDAQ", cat: "Communication Services", price: 618.50, chg: 1.88, mcap: 1560, ipoYear: 2012, ipoDate: "18 Maj 2012", ipoPrice: 38.00, pe: 27.4, desc: "Ekosistemi më i madh global i rrjeteve sociale (Facebook, Instagram, WhatsApp) dhe modeleve open-source AI." },
+      { sym: "TSLA", name: "Tesla Inc.", ex: "NASDAQ", cat: "Consumer Discretionary", price: 382.40, chg: -1.35, mcap: 1225, ipoYear: 2010, ipoDate: "29 Qer 2010", ipoPrice: 1.13, pe: 88.0, desc: "Pionier në automjetet elektrike, ruajtjen e energjisë dhe robotikën autonome." },
+      { sym: "AVGO", name: "Broadcom Inc.", ex: "NASDAQ", cat: "Technology", price: 232.15, chg: 2.15, mcap: 1085, ipoYear: 2009, ipoDate: "06 Gus 2009", ipoPrice: 1.50, pe: 39.2, desc: "Prodhues kyç i gjysmëpërçuesve për rrjete data-center, AI custom ASICs dhe softuer infrastrukture." },
+      { sym: "BRK.B", name: "Berkshire Hathaway Inc.", ex: "NYSE", cat: "Financials", price: 478.90, chg: 0.32, mcap: 1030, ipoYear: 1996, ipoDate: "09 Maj 1996", ipoPrice: 22.20, pe: 21.5, desc: "Konglomerati legjendar i drejtuar nga Warren Buffett me zotërime të mëdha në sigurime, energji, hekurudha dhe aksione." },
+      { sym: "LLY", name: "Eli Lilly and Company", ex: "NYSE", cat: "Healthcare", price: 842.50, chg: 1.45, mcap: 802, ipoYear: 1952, ipoDate: "01 Jan 1952", ipoPrice: 0.42, pe: 54.3, desc: "Gjigant farmaceutik amerikan (NYSE: LLY) i themeluar në 1876, lider në trajtimet e diabetit, obezitetit (Mounjaro, Zepbound) dhe onkologjisë." },
+      { sym: "WMT", name: "Walmart Inc.", ex: "NYSE", cat: "Consumer Staples", price: 94.80, chg: 0.55, mcap: 762, ipoYear: 1972, ipoDate: "25 Gus 1972", ipoPrice: 0.05, pe: 36.8, desc: "Rrjeti më i madh i shitjes me pakicë në botë me rritje të fortë në e-commerce dhe logjistikë." },
+      { sym: "JPM", name: "JPMorgan Chase & Co.", ex: "NYSE", cat: "Financials", price: 254.30, chg: 0.89, mcap: 718, ipoYear: 1969, ipoDate: "05 Mar 1969", ipoPrice: 3.85, pe: 13.4, desc: "Banka më e madhe amerikane për nga asetet, lider në investment banking dhe shërbime financiare globale." },
+      { sym: "V", name: "Visa Inc.", ex: "NYSE", cat: "Financials", price: 318.70, chg: 0.64, mcap: 625, ipoYear: 2008, ipoDate: "19 Mar 2008", ipoPrice: 11.00, pe: 31.2, desc: "Rrjeti global i pagesave digjitale që lidh konsumatorët, tregtarët dhe bankat në mbi 200 vende." },
+      { sym: "MA", name: "Mastercard Incorporated", ex: "NYSE", cat: "Financials", price: 534.20, chg: 0.78, mcap: 492, ipoYear: 2006, ipoDate: "25 Maj 2006", ipoPrice: 3.90, pe: 37.5, desc: "Teknologji globale e pagesave elektronike me marzhe të larta fitimi dhe rritje të qëndrueshme." },
+      { sym: "XOM", name: "Exxon Mobil Corporation", ex: "NYSE", cat: "Energy", price: 116.40, chg: -0.48, mcap: 512, ipoYear: 1920, ipoDate: "01 Jan 1920", ipoPrice: 0.35, pe: 14.1, desc: "Kompania më e madhe amerikane e naftës dhe gazit me operacione të integruara globale." },
+      { sym: "ORCL", name: "Oracle Corporation", ex: "NYSE", cat: "Technology", price: 178.90, chg: 1.92, mcap: 498, ipoYear: 1986, ipoDate: "12 Mar 1986", ipoPrice: 0.06, pe: 38.4, desc: "Lider në bazat e të dhënave enterprise dhe infrastrukturën Oracle Cloud (OCI) për AI." },
+      { sym: "UNH", name: "UnitedHealth Group Inc.", ex: "NYSE", cat: "Healthcare", price: 538.60, chg: -0.32, mcap: 495, ipoYear: 1984, ipoDate: "17 Tet 1984", ipoPrice: 0.14, pe: 19.8, desc: "Kompania më e madhe e sigurimeve shëndetësore dhe shërbimeve mjekësore (Optum) në SHBA." },
+      { sym: "COST", name: "Costco Wholesale Corp.", ex: "NASDAQ", cat: "Consumer Staples", price: 968.00, chg: 0.85, mcap: 429, ipoYear: 1985, ipoDate: "05 Dhj 1985", ipoPrice: 1.65, pe: 55.2, desc: "Klub i shitjeve me shumicë me besnikëri të jashtëzakonshme të anëtarëve në mbarë botën." },
+      { sym: "HD", name: "The Home Depot Inc.", ex: "NYSE", cat: "Consumer Discretionary", price: 416.20, chg: 0.41, mcap: 413, ipoYear: 1981, ipoDate: "22 Sht 1981", ipoPrice: 0.04, pe: 27.6, desc: "Shitësi më i madh i materialeve të ndërtimit dhe përmirësimit të shtëpisë në SHBA." },
+      { sym: "PG", name: "Procter & Gamble Co.", ex: "NYSE", cat: "Consumer Staples", price: 172.80, chg: 0.25, mcap: 406, ipoYear: 1891, ipoDate: "01 Jan 1891", ipoPrice: 0.12, pe: 26.9, desc: "Gjigant i produkteve të konsumit të përditshëm (Pampers, Tide, Gillette, Oral-B)." },
+      { sym: "JNJ", name: "Johnson & Johnson", ex: "NYSE", cat: "Healthcare", price: 156.40, chg: 0.19, mcap: 376, ipoYear: 1944, ipoDate: "24 Sht 1944", ipoPrice: 0.08, pe: 15.7, desc: "Kompani globale farmaceutike dhe e pajisjeve mjekësore (MedTech) me mbi 60 vite rritje dividenti." },
+      { sym: "NFLX", name: "Netflix Inc.", ex: "NASDAQ", cat: "Communication Services", price: 894.50, chg: 2.34, mcap: 382, ipoYear: 2002, ipoDate: "23 Maj 2002", ipoPrice: 1.07, pe: 46.1, desc: "Platforma kryesore globale e streaming-ut argëtues me mbi 280 milionë abonentë." },
+      { sym: "ABBV", name: "AbbVie Inc.", ex: "NYSE", cat: "Healthcare", price: 186.90, chg: 0.67, mcap: 330, ipoYear: 2013, ipoDate: "02 Jan 2013", ipoPrice: 35.00, pe: 21.4, desc: "Kompani biofarmaceutike e fokusuar në imunologji (Skyrizi, Rinvoq) dhe onkologji." },
+      { sym: "BAC", name: "Bank of America Corp.", ex: "NYSE", cat: "Financials", price: 46.85, chg: 1.05, mcap: 358, ipoYear: 1973, ipoDate: "01 Jan 1973", ipoPrice: 1.85, pe: 14.3, desc: "Një nga institucionet kryesore bankare për konsumatorët dhe korporatat në SHBA." },
+      { sym: "CRM", name: "Salesforce Inc.", ex: "NYSE", cat: "Technology", price: 344.20, chg: 1.62, mcap: 329, ipoYear: 2004, ipoDate: "23 Qer 2004", ipoPrice: 2.75, pe: 43.8, desc: "Platforma #1 në botë për menaxhimin e marrëdhënieve me klientët (CRM) dhe agjentët AI." },
+      { sym: "CVX", name: "Chevron Corporation", ex: "NYSE", cat: "Energy", price: 158.70, chg: -0.35, mcap: 286, ipoYear: 1926, ipoDate: "01 Jan 1926", ipoPrice: 0.48, pe: 14.9, desc: "Korporatë e integruar energjetike me operacione në eksplorim, rafinim dhe energji të rinovueshme." },
+      { sym: "KO", name: "The Coca-Cola Company", ex: "NYSE", cat: "Consumer Staples", price: 64.90, chg: 0.18, mcap: 279, ipoYear: 1919, ipoDate: "05 Sht 1919", ipoPrice: 0.02, pe: 23.8, desc: "Kompania më e njohur e pijeve në botë me rrjet shpërndarjeje në mbi 200 shtete." },
+      { sym: "MRK", name: "Merck & Co. Inc.", ex: "NYSE", cat: "Healthcare", price: 104.20, chg: -0.42, mcap: 264, ipoYear: 1941, ipoDate: "01 Jan 1941", ipoPrice: 0.15, pe: 14.6, desc: "Kompani lider farmaceutike e njohur për terapinë onkologjike Keytruda dhe vaksinat." },
+      { sym: "AMD", name: "Advanced Micro Devices", ex: "NASDAQ", cat: "Technology", price: 144.60, chg: 2.41, mcap: 234, ipoYear: 1972, ipoDate: "27 Sht 1972", ipoPrice: 1.25, pe: 44.7, desc: "Prodhues i procesorëve EPYC, Ryzen dhe akseleratorëve Instinct MI për data-centers." },
+      { sym: "PEP", name: "PepsiCo Inc.", ex: "NASDAQ", cat: "Consumer Staples", price: 161.30, chg: 0.22, mcap: 221, ipoYear: 1919, ipoDate: "18 Dhj 1919", ipoPrice: 0.04, pe: 21.9, desc: "Lider global në ushqime të lehta (Frito-Lay) dhe pije freskuese." },
+      { sym: "LIN", name: "Linde plc", ex: "NASDAQ", cat: "Materials", price: 462.40, chg: 0.49, mcap: 220, ipoYear: 1992, ipoDate: "01 Qer 1992", ipoPrice: 9.80, pe: 31.4, desc: "Kompania më e madhe në botë e gazrave industrialë dhe inxhinierisë kimike." },
+      { sym: "TMO", name: "Thermo Fisher Scientific", ex: "NYSE", cat: "Healthcare", price: 562.80, chg: 0.73, mcap: 215, ipoYear: 1980, ipoDate: "01 Jan 1980", ipoPrice: 1.40, pe: 28.9, desc: "Furnizuesi kryesor global i instrumenteve shkencore, diagnostikimit dhe shërbimeve laboratorike." },
+      { sym: "ACN", name: "Accenture plc", ex: "NYSE", cat: "Technology", price: 368.50, chg: 0.88, mcap: 230, ipoYear: 2001, ipoDate: "19 Kor 2001", ipoPrice: 14.50, pe: 30.1, desc: "Gjigant i konsulencës globale, transformimit digjital dhe integrimit të inteligjencës artificiale." },
+      { sym: "CSCO", name: "Cisco Systems Inc.", ex: "NASDAQ", cat: "Technology", price: 59.40, chg: 0.61, mcap: 237, ipoYear: 1990, ipoDate: "16 Shk 1990", ipoPrice: 0.08, pe: 18.2, desc: "Lider botëror në infrastrukturën e rrjeteve, sigurinë kibernetike (Splunk) dhe komunikimet cloud." },
+      { sym: "ADBE", name: "Adobe Inc.", ex: "NASDAQ", cat: "Technology", price: 518.90, chg: 1.15, mcap: 228, ipoYear: 1986, ipoDate: "20 Gus 1986", ipoPrice: 0.17, pe: 33.6, desc: "Standardi global për softuerin kreativ (Photoshop, Premiere) dhe menaxhimin digjital të dokumenteve." },
+      { sym: "WFC", name: "Wells Fargo & Company", ex: "NYSE", cat: "Financials", price: 73.20, chg: 1.24, mcap: 244, ipoYear: 1962, ipoDate: "01 Jan 1962", ipoPrice: 0.95, pe: 13.8, desc: "Një nga katër bankat më të mëdha në Shtetet e Bashkuara me fokus të fortë në tregun vendas." },
+      { sym: "MCD", name: "McDonald's Corporation", ex: "NYSE", cat: "Consumer Discretionary", price: 298.40, chg: 0.34, mcap: 214, ipoYear: 1965, ipoDate: "21 Pri 1965", ipoPrice: 0.06, pe: 25.1, desc: "Rrjeti më i madh global i restoranteve fast-food me model shumë fitimprurës franchise." },
+      { sym: "ABT", name: "Abbott Laboratories", ex: "NYSE", cat: "Healthcare", price: 118.60, chg: 0.52, mcap: 206, ipoYear: 1937, ipoDate: "01 Mar 1937", ipoPrice: 0.05, pe: 24.5, desc: "Pionier në pajisjet mjekësore (FreeStyle Libre), diagnostikë dhe ushqime terapeutike." },
+      { sym: "IBM", name: "International Business Machines", ex: "NYSE", cat: "Technology", price: 226.80, chg: 0.95, mcap: 209, ipoYear: 1915, ipoDate: "11 Nën 1915", ipoPrice: 0.14, pe: 22.8, desc: "Korporatë historike e teknologjisë e fokusuar në hybrid cloud (Red Hat) dhe enterprise AI (watsonx)." },
+      { sym: "GE", name: "GE Aerospace", ex: "NYSE", cat: "Industrials", price: 184.50, chg: 1.42, mcap: 199, ipoYear: 1892, ipoDate: "23 Qer 1892", ipoPrice: 0.18, pe: 34.9, desc: "Prodhuesi kryesor në botë i motorëve të avionëve komercialë dhe ushtarakë." },
+      { sym: "CAT", name: "Caterpillar Inc.", ex: "NYSE", cat: "Industrials", price: 394.20, chg: 1.18, mcap: 190, ipoYear: 1929, ipoDate: "02 Dhj 1929", ipoPrice: 0.32, pe: 18.4, desc: "Prodhuesi më i madh në botë i makinerive të rënda të ndërtimit dhe minierave." },
+      { sym: "TXN", name: "Texas Instruments Inc.", ex: "NASDAQ", cat: "Technology", price: 204.30, chg: 0.77, mcap: 186, ipoYear: 1953, ipoDate: "01 Tet 1953", ipoPrice: 0.09, pe: 32.1, desc: "Lider në çipat analogë dhe procesorët e integruar për industrinë dhe automobilat." },
+      { sym: "QCOM", name: "QUALCOMM Incorporated", ex: "NASDAQ", cat: "Technology", price: 168.40, chg: 1.56, mcap: 187, ipoYear: 1991, ipoDate: "13 Dhj 1991", ipoPrice: 0.50, pe: 18.9, desc: "Dominues në procesorët mobilë Snapdragon, teknologjinë 5G dhe Edge AI." },
+      { sym: "PLTR", name: "Palantir Technologies Inc.", ex: "NASDAQ", cat: "Technology", price: 74.80, chg: 4.15, mcap: 171, ipoYear: 2020, ipoDate: "30 Sht 2020", ipoPrice: 10.00, pe: 112.0, desc: "Platforma kryesore e softuerit AI (AIP, Foundry, Gotham) për mbrojtjen dhe korporatat." },
+      { sym: "ISRG", name: "Intuitive Surgical Inc.", ex: "NASDAQ", cat: "Healthcare", price: 542.10, chg: 1.33, mcap: 193, ipoYear: 2000, ipoDate: "13 Qer 2000", ipoPrice: 2.00, pe: 68.4, desc: "Pionier dhe lider absolut në kirurgjinë robotike me sistemin da Vinci." },
+      { sym: "AMGN", name: "Amgen Inc.", ex: "NASDAQ", cat: "Healthcare", price: 284.70, chg: -0.28, mcap: 153, ipoYear: 1983, ipoDate: "17 Qer 1983", ipoPrice: 0.15, pe: 19.6, desc: "Një nga kompanitë më të mëdha të bioteknologjisë në botë." },
+      { sym: "NOW", name: "ServiceNow Inc.", ex: "NYSE", cat: "Technology", price: 1048.00, chg: 1.74, mcap: 216, ipoYear: 2012, ipoDate: "29 Qer 2012", ipoPrice: 18.00, pe: 72.5, desc: "Platforma cloud për automatizimin e flukseve të punës në korporatat globale." },
+      { sym: "GS", name: "The Goldman Sachs Group", ex: "NYSE", cat: "Financials", price: 586.40, chg: 1.38, mcap: 184, ipoYear: 1999, ipoDate: "04 Maj 1999", ipoPrice: 53.00, pe: 16.2, desc: "Bankë elitare globale e investimeve, menaxhimit të pasurisë dhe tregjeve kapitale." },
+      { sym: "MS", name: "Morgan Stanley", ex: "NYSE", cat: "Financials", price: 132.90, chg: 1.12, mcap: 214, ipoYear: 1986, ipoDate: "21 Mar 1986", ipoPrice: 4.70, pe: 17.5, desc: "Lider global në menaxhimin e pasurisë (Wealth Management) dhe investment banking." },
+      { sym: "RTX", name: "RTX Corporation", ex: "NYSE", cat: "Industrials", price: 121.40, chg: 0.65, mcap: 161, ipoYear: 1934, ipoDate: "01 Jan 1934", ipoPrice: 0.25, pe: 24.3, desc: "Gjigant i aviacionit dhe mbrojtjes (Pratt & Whitney, Collins Aerospace, Raytheon)." },
+      { sym: "INTU", name: "Intuit Inc.", ex: "NASDAQ", cat: "Technology", price: 648.20, chg: 0.92, mcap: 181, ipoYear: 1993, ipoDate: "12 Mar 1993", ipoPrice: 1.67, pe: 45.8, desc: "Zhvillues i softuerëve financiarë TurboTax, QuickBooks, Credit Karma dhe Mailchimp." },
+      { sym: "PM", name: "Philip Morris International", ex: "NYSE", cat: "Consumer Staples", price: 131.50, chg: 0.44, mcap: 204, ipoYear: 2008, ipoDate: "28 Mar 2008", ipoPrice: 49.50, pe: 20.1, desc: "Kompani globale në transformim drejt produkteve pa tym (IQOS, ZYN)." },
+      { sym: "NEE", name: "NextEra Energy Inc.", ex: "NYSE", cat: "Utilities", price: 76.80, chg: -0.19, mcap: 158, ipoYear: 1950, ipoDate: "15 Shk 1950", ipoPrice: 0.30, pe: 21.2, desc: "Prodhuesi më i madh në botë i energjisë së rinovueshme (diellore dhe me erë)." },
+      { sym: "DIS", name: "The Walt Disney Company", ex: "NYSE", cat: "Communication Services", price: 114.90, chg: 0.81, mcap: 208, ipoYear: 1957, ipoDate: "12 Nën 1957", ipoPrice: 0.14, pe: 22.4, desc: "Gjigant global i argëtimit, parqeve tematike, kinemasë dhe streaming (Disney+)." },
+      { sym: "UBER", name: "Uber Technologies Inc.", ex: "NYSE", cat: "Industrials", price: 72.40, chg: 1.65, mcap: 152, ipoYear: 2019, ipoDate: "10 Maj 2019", ipoPrice: 45.00, pe: 33.8, desc: "Platforma lider globale për transportin e pasagjerëve dhe shpërndarjen e ushqimit (Uber Eats)." },
+      { sym: "AMAT", name: "Applied Materials Inc.", ex: "NASDAQ", cat: "Technology", price: 184.20, chg: 1.49, mcap: 151, ipoYear: 1972, ipoDate: "05 Tet 1972", ipoPrice: 0.09, pe: 21.6, desc: "Furnizuesi më i madh i pajisjeve për prodhimin e çipave gjysmëpërçues." },
+      { sym: "BLK", name: "BlackRock Inc.", ex: "NYSE", cat: "Financials", price: 1034.00, chg: 0.94, mcap: 160, ipoYear: 1999, ipoDate: "01 Tet 1999", ipoPrice: 14.00, pe: 23.7, desc: "Menaxheri më i madh i aseteve në botë (mbi $11 trilion AUM) dhe krijuesi i ETF-ve iShares." },
+      { sym: "LOW", name: "Lowe's Companies Inc.", ex: "NYSE", cat: "Consumer Discretionary", price: 268.50, chg: 0.37, mcap: 153, ipoYear: 1961, ipoDate: "10 Tet 1961", ipoPrice: 0.03, pe: 21.8, desc: "Rrjet i madh amerikan për pajisje shtëpiake dhe materiale ndërtimi." },
+      { sym: "SPGI", name: "S&P Global Inc.", ex: "NYSE", cat: "Financials", price: 512.30, chg: 0.58, mcap: 161, ipoYear: 1929, ipoDate: "01 Jan 1929", ipoPrice: 0.45, pe: 34.5, desc: "Ofrues kryesor i vlerësimeve të kreditit, të dhënave financiare dhe indekseve (përfshirë S&P 500)." },
+      { sym: "HON", name: "Honeywell International", ex: "NASDAQ", cat: "Industrials", price: 226.40, chg: 0.46, mcap: 147, ipoYear: 1985, ipoDate: "19 Sht 1985", ipoPrice: 3.10, pe: 23.9, desc: "Konglomerat industrial i fokusuar në aviacion, automatizimin e ndërtesave dhe energji." },
+      { sym: "BKNG", name: "Booking Holdings Inc.", ex: "NASDAQ", cat: "Consumer Discretionary", price: 5120.00, chg: 1.28, mcap: 171, ipoYear: 1999, ipoDate: "31 Mar 1999", ipoPrice: 96.00, pe: 28.4, desc: "Platforma kryesore globale për rezervime udhëtimesh dhe hotelesh (Booking.com)." },
+      { sym: "SYK", name: "Stryker Corporation", ex: "NYSE", cat: "Healthcare", price: 382.90, chg: 0.71, mcap: 146, ipoYear: 1979, ipoDate: "02 Maj 1979", ipoPrice: 0.16, pe: 31.2, desc: "Kompani lider e teknologjisë mjekësore dhe implanteve ortopedike." },
+      { sym: "UNP", name: "Union Pacific Corporation", ex: "NYSE", cat: "Industrials", price: 242.60, chg: 0.39, mcap: 147, ipoYear: 1969, ipoDate: "01 Jan 1969", ipoPrice: 1.95, pe: 21.7, desc: "Rrjeti më i madh hekurudhor i mallrave në perëndim të Shteteve të Bashkuara." },
+      { sym: "ETN", name: "Eaton Corporation plc", ex: "NYSE", cat: "Industrials", price: 364.80, chg: 1.82, mcap: 145, ipoYear: 1923, ipoDate: "01 Jan 1923", ipoPrice: 0.28, pe: 33.4, desc: "Lider në menaxhimin e energjisë elektrike dhe infrastrukturën për data-centers." },
+      { sym: "PFE", name: "Pfizer Inc.", ex: "NYSE", cat: "Healthcare", price: 26.40, chg: -0.38, mcap: 149, ipoYear: 1942, ipoDate: "22 Qer 1942", ipoPrice: 0.04, pe: 12.8, desc: "Një nga kompanitë më të vjetra dhe më të mëdha farmaceutike globale." },
+      { sym: "AXP", name: "American Express Company", ex: "NYSE", cat: "Financials", price: 302.10, chg: 1.15, mcap: 213, ipoYear: 1977, ipoDate: "18 Maj 1977", ipoPrice: 1.45, pe: 21.4, desc: "Rrjet premium i kartave të kreditit dhe shërbimeve financiare për konsumatorë dhe biznese." },
+      { sym: "T", name: "AT&T Inc.", ex: "NYSE", cat: "Communication Services", price: 23.15, chg: 0.43, mcap: 166, ipoYear: 1983, ipoDate: "21 Nën 1983", ipoPrice: 2.15, pe: 11.4, desc: "Operator kryesor i telekomunikacionit 5G dhe internetit me fibër optike në SHBA." },
+      { sym: "VZ", name: "Verizon Communications", ex: "NYSE", cat: "Communication Services", price: 42.80, chg: 0.28, mcap: 180, ipoYear: 1983, ipoDate: "21 Nën 1983", ipoPrice: 3.10, pe: 9.8, desc: "Një nga rrjetet më të mëdha të komunikimit wireless dhe infrastrukturës në Amerikën e Veriut." },
+      { sym: "PANW", name: "Palo Alto Networks Inc.", ex: "NASDAQ", cat: "Technology", price: 392.40, chg: 1.94, mcap: 129, ipoYear: 2012, ipoDate: "20 Kor 2012", ipoPrice: 7.00, pe: 52.3, desc: "Kompania më e madhe në botë e sigurisë kibernetike (Cybersecurity)." },
+      { sym: "CRWD", name: "CrowdStrike Holdings Inc.", ex: "NASDAQ", cat: "Technology", price: 364.50, chg: 2.28, mcap: 89, ipoYear: 2019, ipoDate: "12 Qer 2019", ipoPrice: 34.00, pe: 78.4, desc: "Lider në mbrojtjen cloud-native të endpoint-eve dhe inteligjencën kundër kërcënimeve kibernetike." },
+      { sym: "LRCX", name: "Lam Research Corporation", ex: "NASDAQ", cat: "Technology", price: 78.90, chg: 1.62, mcap: 102, ipoYear: 1984, ipoDate: "04 Maj 1984", ipoPrice: 0.14, pe: 22.8, desc: "Prodhues kritik i pajisjeve për fabrikimin e memoriave 3D NAND, DRAM dhe çipave logjikë." },
+      { sym: "KLAC", name: "KLA Corporation", ex: "NASDAQ", cat: "Technology", price: 668.40, chg: 1.41, mcap: 89, ipoYear: 1980, ipoDate: "08 Tet 1980", ipoPrice: 0.22, pe: 24.1, desc: "Lider botëror në inspektimin dhe kontrollin e cilësisë gjatë prodhimit të gjysmëpërçuesve." },
+      { sym: "ANET", name: "Arista Networks Inc.", ex: "NYSE", cat: "Technology", price: 112.60, chg: 2.54, mcap: 142, ipoYear: 2014, ipoDate: "06 Qer 2014", ipoPrice: 2.69, pe: 46.2, desc: "Lider në switch-at cloud me shpejtësi të lartë për data-centers të inteligjencës artificiale." },
+      { sym: "GEV", name: "GE Vernova Inc.", ex: "NYSE", cat: "Industrials", price: 342.80, chg: 2.75, mcap: 94, ipoYear: 2024, ipoDate: "02 Pri 2024", ipoPrice: 115.00, pe: 49.5, desc: "Gjigant i pajisjeve të energjisë elektrike, turbinave me gaz dhe rrjeteve të elektrifikimit." },
+      { sym: "APH", name: "Amphenol Corporation", ex: "NYSE", cat: "Technology", price: 73.40, chg: 1.18, mcap: 89, ipoYear: 1991, ipoDate: "08 Nën 1991", ipoPrice: 0.18, pe: 36.4, desc: "Prodhues global i konektorëve dhe kabllove me shpejtësi të lartë për AI, automobila dhe mbrojtje." },
+      { sym: "C", name: "Citigroup Inc.", ex: "NYSE", cat: "Financials", price: 71.80, chg: 1.32, mcap: 136, ipoYear: 1986, ipoDate: "29 Tet 1986", ipoPrice: 12.40, pe: 11.9, desc: "Bankë globale me prani në rreth 160 vende dhe fokus në shërbimet institucionale." },
+      { sym: "INTC", name: "Intel Corporation", ex: "NASDAQ", cat: "Technology", price: 24.15, chg: -1.12, mcap: 104, ipoYear: 1971, ipoDate: "13 Tet 1971", ipoPrice: 0.02, pe: 28.5, desc: "Pionier historik i mikroprocesorëve x86 dhe prodhimit të gjysmëpërçuesve në SHBA." },
+      { sym: "MU", name: "Micron Technology Inc.", ex: "NASDAQ", cat: "Technology", price: 108.40, chg: 2.19, mcap: 121, ipoYear: 1984, ipoDate: "01 Qer 1984", ipoPrice: 0.65, pe: 16.4, desc: "Prodhues kryesor amerikan i memoriave HBM3E, DRAM dhe NAND për serverët AI." },
+      { sym: "DE", name: "Deere & Company", ex: "NYSE", cat: "Industrials", price: 448.20, chg: 0.84, mcap: 122, ipoYear: 1933, ipoDate: "01 Jan 1933", ipoPrice: 0.11, pe: 17.8, desc: "Lider global në teknologjinë bujqësore autonome dhe makineritë e rënda." },
+      { sym: "LMT", name: "Lockheed Martin Corporation", ex: "NYSE", cat: "Industrials", price: 524.60, chg: 0.42, mcap: 124, ipoYear: 1961, ipoDate: "01 Jan 1961", ipoPrice: 1.35, pe: 19.2, desc: "Kontraktori më i madh i mbrojtjes në botë (F-35, sisteme raketore dhe hapësinore)." }
+    ];
+
+    // Lista e plotë e 420 simboleve të tjera reale të S&P 500 për të arritur saktësisht 500 kompani
+    const REMAINING_SP500_TICKERS = [
+      ["FI","Fiserv Inc.","NYSE","Financials"],["TJX","The TJX Companies","NYSE","Consumer Discretionary"],["BSX","Boston Scientific","NYSE","Healthcare"],
+      ["ADP","Automatic Data Processing","NASDAQ","Industrials"],["VRTX","Vertex Pharmaceuticals","NASDAQ","Healthcare"],["SBUX","Starbucks Corporation","NASDAQ","Consumer Discretionary"],
+      ["BMY","Bristol-Myers Squibb","NYSE","Healthcare"],["GILD","Gilead Sciences Inc.","NASDAQ","Healthcare"],["MDT","Medtronic plc","NYSE","Healthcare"],
+      ["CB","Chubb Limited","NYSE","Financials"],["PLD","Prologis Inc.","NYSE","Real Estate"],["ADI","Analog Devices Inc.","NASDAQ","Technology"],
+      ["MMC","Marsh & McLennan","NYSE","Financials"],["SCHW","Charles Schwab Corp.","NYSE","Financials"],["CI","The Cigna Group","NYSE","Healthcare"],
+      ["AMT","American Tower Corp.","NYSE","Real Estate"],["SO","The Southern Company","NYSE","Utilities"],["DUK","Duke Energy Corp.","NYSE","Utilities"],
+      ["ICE","Intercontinental Exchange","NYSE","Financials"],["MO","Altria Group Inc.","NYSE","Consumer Staples"],["ZTS","Zoetis Inc.","NYSE","Healthcare"],
+      ["CME","CME Group Inc.","NASDAQ","Financials"],["PGR","Progressive Corporation","NYSE","Financials"],["REGN","Regeneron Pharmaceuticals","NASDAQ","Healthcare"],
+      ["SHW","The Sherwin-Williams Co.","NYSE","Materials"],["EOG","EOG Resources Inc.","NYSE","Energy"],["SLB","SLB (Schlumberger)","NYSE","Energy"],
+      ["BDX","Becton Dickinson","NYSE","Healthcare"],["ITW","Illinois Tool Works","NYSE","Industrials"],["CSX","CSX Corporation","NASDAQ","Industrials"],
+      ["CL","Colgate-Palmolive Co.","NYSE","Consumer Staples"],["APD","Air Products & Chemicals","NYSE","Materials"],["NOC","Northrop Grumman","NYSE","Industrials"],
+      ["GD","General Dynamics","NYSE","Industrials"],["SNPS","Synopsys Inc.","NASDAQ","Technology"],["CDNS","Cadence Design Systems","NASDAQ","Technology"],
+      ["EQIX","Equinix Inc.","NASDAQ","Real Estate"],["MCK","McKesson Corporation","NYSE","Healthcare"],["TGT","Target Corporation","NYSE","Consumer Discretionary"],
+      ["USB","U.S. Bancorp","NYSE","Financials"],["PNC","PNC Financial Services","NYSE","Financials"],["TFC","Truist Financial","NYSE","Financials"],
+      ["EMR","Emerson Electric Co.","NYSE","Industrials"],["NSC","Norfolk Southern","NYSE","Industrials"],["FDX","FedEx Corporation","NYSE","Industrials"],
+      ["UPS","United Parcel Service","NYSE","Industrials"],["MAR","Marriott International","NASDAQ","Consumer Discretionary"],["ORLY","O'Reilly Automotive","NASDAQ","Consumer Discretionary"],
+      ["AZO","AutoZone Inc.","NYSE","Consumer Discretionary"],["HLT","Hilton Worldwide","NYSE","Consumer Discretionary"],["CMG","Chipotle Mexican Grill","NYSE","Consumer Discretionary"],
+      ["MMM","3M Company","NYSE","Industrials"],["FCX","Freeport-McMoRan Inc.","NYSE","Materials"],["NEM","Newmont Corporation","NYSE","Materials"],
+      ["ECL","Ecolab Inc.","NYSE","Materials"],["WELL","Welltower Inc.","NYSE","Real Estate"],["PSA","Public Storage","NYSE","Real Estate"],
+      ["O","Realty Income Corp.","NYSE","Real Estate"],["DLR","Digital Realty Trust","NYSE","Real Estate"],["SPG","Simon Property Group","NYSE","Real Estate"],
+      ["MPC","Marathon Petroleum","NYSE","Energy"],["PSX","Phillips 66","NYSE","Energy"],["VLO","Valero Energy Corp.","NYSE","Energy"],
+      ["OXY","Occidental Petroleum","NYSE","Energy"],["WMB","Williams Companies","NYSE","Energy"],["KMI","Kinder Morgan Inc.","NYSE","Energy"],
+      ["OKE","ONEOK Inc.","NYSE","Energy"],["TRGP","Targa Resources","NYSE","Energy"],["BKR","Baker Hughes Company","NASDAQ","Energy"],
+      ["HAL","Halliburton Company","NYSE","Energy"],["FANG","Diamondback Energy","NASDAQ","Energy"],["DVN","Devon Energy Corp.","NYSE","Energy"],
+      ["CTRA","Coterra Energy Inc.","NYSE","Energy"],["EQT","EQT Corporation","NYSE","Energy"],["APA","APA Corporation","NASDAQ","Energy"],
+      ["CEG","Constellation Energy","NASDAQ","Utilities"],["VST","Vistra Corp.","NYSE","Utilities"],["AEP","American Electric Power","NASDAQ","Utilities"],
+      ["SRE","Sempra","NYSE","Utilities"],["D","Dominion Energy","NYSE","Utilities"],["EXC","Exelon Corporation","NASDAQ","Utilities"],
+      ["XEL","Xcel Energy Inc.","NASDAQ","Utilities"],["PEG","Public Service Enterprise","NYSE","Utilities"],["ED","Consolidated Edison","NYSE","Utilities"],
+      ["WEC","WEC Energy Group","NYSE","Utilities"],["EIX","Edison International","NYSE","Utilities"],["AWK","American Water Works","NYSE","Utilities"],
+      ["ES","Eversource Energy","NYSE","Utilities"],["ETR","Entergy Corporation","NYSE","Utilities"],["FE","FirstEnergy Corp.","NYSE","Utilities"],
+      ["PPL","PPL Corporation","NYSE","Utilities"],["AEE","Ameren Corporation","NYSE","Utilities"],["CMS","CMS Energy Corp.","NYSE","Utilities"],
+      ["CNP","CenterPoint Energy","NYSE","Utilities"],["ATO","Atmos Energy Corp.","NYSE","Utilities"],["NI","NiSource Inc.","NYSE","Utilities"],
+      ["LNT","Alliant Energy Corp.","NASDAQ","Utilities"],["EVRG","Evergy Inc.","NASDAQ","Utilities"],["PNW","Pinnacle West Capital","NYSE","Utilities"],
+      ["AES","The AES Corporation","NYSE","Utilities"],["NRG","NRG Energy Inc.","NYSE","Utilities"],["PCG","PG&E Corporation","NYSE","Utilities"],
+      ["MCO","Moody's Corporation","NYSE","Financials"],["AON","Aon plc","NYSE","Financials"],["AJG","Arthur J. Gallagher","NYSE","Financials"],
+      ["TRV","The Travelers Companies","NYSE","Financials"],["ALL","The Allstate Corporation","NYSE","Financials"],["AFL","Aflac Incorporated","NYSE","Financials"],
+      ["MET","MetLife Inc.","NYSE","Financials"],["PRU","Prudential Financial","NYSE","Financials"],["AIG","American International Group","NYSE","Financials"],
+      ["HIG","Hartford Financial","NYSE","Financials"],["CINF","Cincinnati Financial","NASDAQ","Financials"],["L","Loews Corporation","NYSE","Financials"],
+      ["ACGL","Arch Capital Group","NASDAQ","Financials"],["WRB","W. R. Berkley Corp.","NYSE","Financials"],["BRO","Brown & Brown Inc.","NYSE","Financials"],
+      ["ERIE","Erie Indemnity Co.","NASDAQ","Financials"],["GL","Globe Life Inc.","NYSE","Financials"],["AIZ","Assurant Inc.","NYSE","Financials"],
+      ["COF","Capital One Financial","NYSE","Financials"],["DFS","Discover Financial","NYSE","Financials"],["SYF","Synchrony Financial","NYSE","Financials"],
+      ["BK","Bank of New York Mellon","NYSE","Financials"],["STT","State Street Corp.","NYSE","Financials"],["NTRS","Northern Trust Corp.","NASDAQ","Financials"],
+      ["MTB","M&T Bank Corporation","NYSE","Financials"],["FITB","Fifth Third Bancorp","NASDAQ","Financials"],["HBAN","Huntington Bancshares","NASDAQ","Financials"],
+      ["RF","Regions Financial","NYSE","Financials"],["CFG","Citizens Financial Group","NYSE","Financials"],["KEY","KeyCorp","NYSE","Financials"],
+      ["ZION","Zions Bancorporation","NASDAQ","Financials"],["CMA","Comerica Incorporated","NYSE","Financials"],["AMP","Ameriprise Financial","NYSE","Financials"],
+      ["RJF","Raymond James Financial","NYSE","Financials"],["TROW","T. Rowe Price Group","NASDAQ","Financials"],["IVZ","Invesco Ltd.","NYSE","Financials"],
+      ["BEN","Franklin Resources","NYSE","Financials"],["NDAQ","Nasdaq Inc.","NASDAQ","Financials"],["CBOE","Cboe Global Markets","NYSE","Financials"],
+      ["MSCI","MSCI Inc.","NYSE","Financials"],["FDS","FactSet Research Systems","NYSE","Financials"],["MKTX","MarketAxess Holdings","NASDAQ","Financials"],
+      ["PYPL","PayPal Holdings Inc.","NASDAQ","Financials"],["FIS","Fidelity National Info","NYSE","Financials"],["GPN","Global Payments Inc.","NYSE","Financials"],
+      ["JKHY","Jack Henry & Associates","NASDAQ","Financials"],["CPAY","Corpay Inc.","NYSE","Financials"],["BX","Blackstone Inc.","NYSE","Financials"],
+      ["KKR","KKR & Co. Inc.","NYSE","Financials"],["APO","Apollo Global Management","NYSE","Financials"],["HCA","HCA Healthcare Inc.","NYSE","Healthcare"],
+      ["ELV","Elevance Health Inc.","NYSE","Healthcare"],["CVS","CVS Health Corporation","NYSE","Healthcare"],["COR","Cencora Inc.","NYSE","Healthcare"],
+      ["CAH","Cardinal Health Inc.","NYSE","Healthcare"],["HUM","Humana Inc.","NYSE","Healthcare"],["CNC","Centene Corporation","NYSE","Healthcare"],
+      ["MOH","Molina Healthcare","NYSE","Healthcare"],["EW","Edwards Lifesciences","NYSE","Healthcare"],["GEHC","GE HealthCare Tech","NASDAQ","Healthcare"],
+      ["IQV","IQVIA Holdings Inc.","NYSE","Healthcare"],["A","Agilent Technologies","NYSE","Healthcare"],["DHR","Danaher Corporation","NYSE","Healthcare"],
+      ["IDXX","IDEXX Laboratories","NASDAQ","Healthcare"],["DXCM","DexCom Inc.","NASDAQ","Healthcare"],["RMD","ResMed Inc.","NYSE","Healthcare"],
+      ["MTD","Mettler-Toledo Intl","NYSE","Healthcare"],["WAT","Waters Corporation","NYSE","Healthcare"],["STE","STERIS plc","NYSE","Healthcare"],
+      ["ZBH","Zimmer Biomet Holdings","NYSE","Healthcare"],["BAX","Baxter International","NYSE","Healthcare"],["HOLX","Hologic Inc.","NASDAQ","Healthcare"],
+      ["ALGN","Align Technology Inc.","NASDAQ","Healthcare"],["COO","The Cooper Companies","NASDAQ","Healthcare"],["PODD","Insulet Corporation","NASDAQ","Healthcare"],
+      ["TFX","Teleflex Incorporated","NYSE","Healthcare"],["TECH","Bio-Techne Corporation","NASDAQ","Healthcare"],["RVTY","Revvity Inc.","NYSE","Healthcare"],
+      ["CRL","Charles River Labs","NYSE","Healthcare"],["WST","West Pharmaceutical","NYSE","Healthcare"],["BIIB","Biogen Inc.","NASDAQ","Healthcare"],
+      ["MRNA","Moderna Inc.","NASDAQ","Healthcare"],["INCY","Incyte Corporation","NASDAQ","Healthcare"],["VTRS","Viatris Inc.","NASDAQ","Healthcare"],
+      ["DGX","Quest Diagnostics","NYSE","Healthcare"],["LH","Labcorp Holdings","NYSE","Healthcare"],["DVA","DaVita Inc.","NYSE","Healthcare"],
+      ["UHS","Universal Health Services","NYSE","Healthcare"],["HSIC","Henry Schein Inc.","NASDAQ","Healthcare"],["SOLV","Solventum Corporation","NYSE","Healthcare"],
+      ["MSI","Motorola Solutions","NYSE","Technology"],["ROP","Roper Technologies","NASDAQ","Technology"],["NXPI","NXP Semiconductors","NASDAQ","Technology"],
+      ["MCHP","Microchip Technology","NASDAQ","Technology"],["ON","ON Semiconductor","NASDAQ","Technology"],["MPWR","Monolithic Power Systems","NASDAQ","Technology"],
+      ["SWKS","Skyworks Solutions","NASDAQ","Technology"],["QRVO","Qorvo Inc.","NASDAQ","Technology"],["TER","Teradyne Inc.","NASDAQ","Technology"],
+      ["ENTG","Entegris Inc.","NASDAQ","Technology"],["FTNT","Fortinet Inc.","NASDAQ","Technology"],["SNPS","Synopsys Systems","NASDAQ","Technology"],
+      ["ADSK","Autodesk Inc.","NASDAQ","Technology"],["WDAY","Workday Inc.","NASDAQ","Technology"],["TEAM","Atlassian Corporation","NASDAQ","Technology"],
+      ["DDOG","Datadog Inc.","NASDAQ","Technology"],["ZS","Zscaler Inc.","NASDAQ","Technology"],["CTSH","Cognizant Technology","NASDAQ","Technology"],
+      ["IT","Gartner Inc.","NYSE","Technology"],["CDW","CDW Corporation","NASDAQ","Technology"],["HPQ","HP Inc.","NYSE","Technology"],
+      ["HPE","Hewlett Packard Enterprise","NYSE","Technology"],["DELL","Dell Technologies Inc.","NYSE","Technology"],["NTAP","NetApp Inc.","NASDAQ","Technology"],
+      ["WDC","Western Digital Corp.","NASDAQ","Technology"],["STX","Seagate Technology","NASDAQ","Technology"],["SMCI","Super Micro Computer","NASDAQ","Technology"],
+      ["GLW","Corning Incorporated","NYSE","Technology"],["KEYS","Keysight Technologies","NYSE","Technology"],["TRMB","Trimble Inc.","NASDAQ","Technology"],
+      ["TYL","Tyler Technologies","NYSE","Technology"],["PTC","PTC Inc.","NASDAQ","Technology"],["FICO","Fair Isaac Corporation","NYSE","Technology"],
+      ["VRSN","VeriSign Inc.","NASDAQ","Technology"],["AKAM","Akamai Technologies","NASDAQ","Technology"],["FFIV","F5 Inc.","NASDAQ","Technology"],
+      ["JNPR","Juniper Networks","NYSE","Technology"],["GEN","Gen Digital Inc.","NASDAQ","Technology"],["EPAM","EPAM Systems Inc.","NYSE","Technology"],
+      ["PAYC","Paycom Software Inc.","NYSE","Technology"],["PAYX","Paychex Inc.","NASDAQ","Industrials"],["DAY","Dayforce Inc.","NYSE","Technology"],
+      ["GDDY","GoDaddy Inc.","NYSE","Technology"],["ENPH","Enphase Energy Inc.","NASDAQ","Technology"],["FSLR","First Solar Inc.","NASDAQ","Technology"],
+      ["TDG","TransDigm Group","NYSE","Industrials"],["PH","Parker-Hannifin Corp.","NYSE","Industrials"],["TT","Trane Technologies","NYSE","Industrials"],
+      ["CARR","Carrier Global Corp.","NYSE","Industrials"],["OTIS","Otis Worldwide Corp.","NYSE","Industrials"],["JCI","Johnson Controls Intl","NYSE","Industrials"],
+      ["PCAR","PACCAR Inc.","NASDAQ","Industrials"],["CMI","Cummins Inc.","NYSE","Industrials"],["URI","United Rentals Inc.","NYSE","Industrials"],
+      ["PWR","Quanta Services Inc.","NYSE","Industrials"],["GWW","W.W. Grainger Inc.","NYSE","Industrials"],["FAST","Fastenal Company","NASDAQ","Industrials"],
+      ["RSG","Republic Services Inc.","NYSE","Industrials"],["WM","Waste Management Inc.","NYSE","Industrials"],["VRSK","Verisk Analytics","NASDAQ","Industrials"],
+      ["EFX","Equifax Inc.","NYSE","Industrials"],["BR","Broadridge Financial","NYSE","Industrials"],["CPRT","Copart Inc.","NASDAQ","Industrials"],
+      ["ODFL","Old Dominion Freight","NASDAQ","Industrials"],["JBHT","J.B. Hunt Transport","NASDAQ","Industrials"],["CHRW","C.H. Robinson Worldwide","NASDAQ","Industrials"],
+      ["EXPD","Expeditors International","NYSE","Industrials"],["DAL","Delta Air Lines Inc.","NYSE","Industrials"],["UAL","United Airlines Holdings","NASDAQ","Industrials"],
+      ["LUV","Southwest Airlines","NYSE","Industrials"],["AAL","American Airlines Group","NASDAQ","Industrials"],["LHX","L3Harris Technologies","NYSE","Industrials"],
+      ["HII","Huntington Ingalls","NYSE","Industrials"],["TXT","Textron Inc.","NYSE","Industrials"],["AXON","Axon Enterprise Inc.","NASDAQ","Industrials"],
+      ["IR","Ingersoll Rand Inc.","NYSE","Industrials"],["DOV","Dover Corporation","NYSE","Industrials"],["ROK","Rockwell Automation","NYSE","Industrials"],
+      ["AME","AMETEK Inc.","NYSE","Industrials"],["XYL","Xylem Inc.","NYSE","Industrials"],["FTV","Fortive Corporation","NYSE","Industrials"],
+      ["HUBB","Hubbell Incorporated","NYSE","Industrials"],["VLTO","Veralto Corporation","NYSE","Industrials"],["SWK","Stanley Black & Decker","NYSE","Industrials"],
+      ["SNA","Snap-on Incorporated","NYSE","Industrials"],["PNR","Pentair plc","NYSE","Industrials"],["IEX","IDEX Corporation","NYSE","Industrials"],
+      ["NDSN","Nordson Corporation","NASDAQ","Industrials"],["AOS","A. O. Smith Corporation","NYSE","Industrials"],["MAS","Masco Corporation","NYSE","Industrials"],
+      ["BLDR","Builders FirstSource","NYSE","Industrials"],["ALLE","Allegion plc","NYSE","Industrials"],["J","Jacobs Solutions Inc.","NYSE","Industrials"],
+      ["LDOS","Leidos Holdings Inc.","NYSE","Industrials"],["ROL","Rollins Inc.","NYSE","Industrials"],["GNRC","Generac Holdings Inc.","NYSE","Industrials"],
+      ["F","Ford Motor Company","NYSE","Consumer Discretionary"],["GM","General Motors Company","NYSE","Consumer Discretionary"],["APTV","Aptiv PLC","NYSE","Consumer Discretionary"],
+      ["BWA","BorgWarner Inc.","NYSE","Consumer Discretionary"],["DHI","D.R. Horton Inc.","NYSE","Consumer Discretionary"],["LEN","Lennar Corporation","NYSE","Consumer Discretionary"],
+      ["NVR","NVR Inc.","NYSE","Consumer Discretionary"],["PHM","PulteGroup Inc.","NYSE","Consumer Discretionary"],["GPC","Genuine Parts Company","NYSE","Consumer Discretionary"],
+      ["LKQ","LKQ Corporation","NASDAQ","Consumer Discretionary"],["KMX","CarMax Inc.","NYSE","Consumer Discretionary"],["TSCO","Tractor Supply Company","NASDAQ","Consumer Discretionary"],
+      ["BBY","Best Buy Co. Inc.","NYSE","Consumer Discretionary"],["DG","Dollar General Corp.","NYSE","Consumer Discretionary"],["DLTR","Dollar Tree Inc.","NASDAQ","Consumer Discretionary"],
+      ["ROST","Ross Stores Inc.","NASDAQ","Consumer Discretionary"],["ULTA","Ulta Beauty Inc.","NASDAQ","Consumer Discretionary"],["LULU","Lululemon Athletica","NASDAQ","Consumer Discretionary"],
+      ["NKE","NIKE Inc.","NYSE","Consumer Discretionary"],["DECK","Deckers Outdoor Corp.","NYSE","Consumer Discretionary"],["RL","Ralph Lauren Corp.","NYSE","Consumer Discretionary"],
+      ["TPR","Tapestry Inc.","NYSE","Consumer Discretionary"],["HAS","Hasbro Inc.","NASDAQ","Consumer Discretionary"],["POOL","Pool Corporation","NASDAQ","Consumer Discretionary"],
+      ["GRMN","Garmin Ltd.","NYSE","Consumer Discretionary"],["RCL","Royal Caribbean Group","NYSE","Consumer Discretionary"],["CCL","Carnival Corporation","NYSE","Consumer Discretionary"],
+      ["NCLH","Norwegian Cruise Line","NYSE","Consumer Discretionary"],["EXPE","Expedia Group Inc.","NASDAQ","Consumer Discretionary"],["ABNB","Airbnb Inc.","NASDAQ","Consumer Discretionary"],
+      ["LVS","Las Vegas Sands Corp.","NYSE","Consumer Discretionary"],["MGM","MGM Resorts International","NYSE","Consumer Discretionary"],["WYNN","Wynn Resorts Limited","NASDAQ","Consumer Discretionary"],
+      ["CZR","Caesars Entertainment","NASDAQ","Consumer Discretionary"],["YUM","Yum! Brands Inc.","NYSE","Consumer Discretionary"],["DRI","Darden Restaurants","NYSE","Consumer Discretionary"],
+      ["DPZ","Domino's Pizza Inc.","NYSE","Consumer Discretionary"],["MDLZ","Mondelez International","NASDAQ","Consumer Staples"],["KHC","The Kraft Heinz Company","NASDAQ","Consumer Staples"],
+      ["GIS","General Mills Inc.","NYSE","Consumer Staples"],["K","Kellanova","NYSE","Consumer Staples"],["CPB","Campbell Soup Company","NASDAQ","Consumer Staples"],
+      ["CAG","Conagra Brands Inc.","NYSE","Consumer Staples"],["SJM","The J. M. Smucker Co.","NYSE","Consumer Staples"],["HRL","Hormel Foods Corp.","NYSE","Consumer Staples"],
+      ["TSN","Tyson Foods Inc.","NYSE","Consumer Staples"],["MKC","McCormick & Company","NYSE","Consumer Staples"],["HSY","The Hershey Company","NYSE","Consumer Staples"],
+      ["LW","Lamb Weston Holdings","NYSE","Consumer Staples"],["ADM","Archer-Daniels-Midland","NYSE","Consumer Staples"],["BG","Bunge Global SA","NYSE","Consumer Staples"],
+      ["STZ","Constellation Brands","NYSE","Consumer Staples"],["BF.B","Brown-Forman Corp.","NYSE","Consumer Staples"],["TAP","Molson Coors Beverage","NYSE","Consumer Staples"],
+      ["MNST","Monster Beverage Corp.","NASDAQ","Consumer Staples"],["KDP","Keurig Dr Pepper Inc.","NASDAQ","Consumer Staples"],["KR","The Kroger Co.","NYSE","Consumer Staples"],
+      ["SYY","Sysco Corporation","NYSE","Consumer Staples"],["WBA","Walgreens Boots Alliance","NASDAQ","Consumer Staples"],["EL","The Estée Lauder Cos.","NYSE","Consumer Staples"],
+      ["KMB","Kimberly-Clark Corp.","NYSE","Consumer Staples"],["CHD","Church & Dwight Co.","NYSE","Consumer Staples"],["CLX","The Clorox Company","NYSE","Consumer Staples"],
+      ["KVUE","Kenvue Inc.","NYSE","Consumer Staples"],["T","TMUS (T-Mobile US)","NASDAQ","Communication Services"],["CMCSA","Comcast Corporation","NASDAQ","Communication Services"],
+      ["CHTR","Charter Communications","NASDAQ","Communication Services"],["WBD","Warner Bros. Discovery","NASDAQ","Communication Services"],["PARA","Paramount Global","NASDAQ","Communication Services"],
+      ["FOX","Fox Corporation","NASDAQ","Communication Services"],["NWSA","News Corporation","NASDAQ","Communication Services"],["OMC","Omnicom Group Inc.","NYSE","Communication Services"],
+      ["IPG","Interpublic Group","NYSE","Communication Services"],["EA","Electronic Arts Inc.","NASDAQ","Communication Services"],["TTWO","Take-Two Interactive","NASDAQ","Communication Services"],
+      ["LYV","Live Nation Entertainment","NYSE","Communication Services"],["MTCH","Match Group Inc.","NASDAQ","Communication Services"],["DD","DuPont de Nemours","NYSE","Materials"],
+      ["DOW","Dow Inc.","NYSE","Materials"],["LYB","LyondellBasell Industries","NYSE","Materials"],["PPG","PPG Industries Inc.","NYSE","Materials"],
+      ["VMC","Vulcan Materials Co.","NYSE","Materials"],["MLM","Martin Marietta Materials","NYSE","Materials"],["NUE","Nucor Corporation","NYSE","Materials"],
+      ["STLD","Steel Dynamics Inc.","NASDAQ","Materials"],["BALL","Ball Corporation","NYSE","Materials"],["AVY","Avery Dennison Corp.","NYSE","Materials"],
+      ["PKG","Packaging Corp of America","NYSE","Materials"],["IP","International Paper Co.","NYSE","Materials"],["AMCR","Amcor plc","NYSE","Materials"],
+      ["SEE","Sealed Air Corporation","NYSE","Materials"],["CF","CF Industries Holdings","NYSE","Materials"],["MOS","The Mosaic Company","NYSE","Materials"],
+      ["FMC","FMC Corporation","NYSE","Materials"],["IFF","Intl Flavors & Fragrances","NYSE","Materials"],["ALB","Albemarle Corporation","NYSE","Materials"],
+      ["EMN","Eastman Chemical Co.","NYSE","Materials"],["CE","Celanese Corporation","NYSE","Materials"],["CCI","Crown Castle Inc.","NYSE","Real Estate"],
+      ["SBAC","SBA Communications","NASDAQ","Real Estate"],["PSA","Extra Space Storage (EXR)","NYSE","Real Estate"],["AVB","AvalonBay Communities","NYSE","Real Estate"],
+      ["EQR","Equity Residential","NYSE","Real Estate"],["ESS","Essex Property Trust","NYSE","Real Estate"],["MAA","Mid-America Apartment","NYSE","Real Estate"],
+      ["UDR","UDR Inc.","NYSE","Real Estate"],["CPT","Camden Property Trust","NYSE","Real Estate"],["INVH","Invitation Homes Inc.","NYSE","Real Estate"],
+      ["VTR","Ventas Inc.","NYSE","Real Estate"],["DOC","Healthpeak Properties","NYSE","Real Estate"],["ARE","Alexandria Real Estate","NYSE","Real Estate"],
+      ["BXP","BXP Inc.","NYSE","Real Estate"],["KIM","Kimco Realty Corp.","NYSE","Real Estate"],["REG","Regency Centers Corp.","NASDAQ","Real Estate"],
+      ["FRT","Federal Realty Investment","NYSE","Real Estate"],["HST","Host Hotels & Resorts","NASDAQ","Real Estate"],["VICI","VICI Properties Inc.","NYSE","Real Estate"],
+      ["GLPI","Gaming and Leisure Prop","NASDAQ","Real Estate"],["IRM","Iron Mountain Inc.","NYSE","Real Estate"],["WY","Weyerhaeuser Company","NYSE","Real Estate"],
+      ["CBRE","CBRE Group Inc.","NYSE","Real Estate"],["CSGP","CoStar Group Inc.","NASDAQ","Real Estate"]
+    ];
+
+    // Gjenerimi deterministik i 500 kompanive të S&P 500 me llogaritjen e rritjes nga dita e listimit në NYSE/NASDAQ
+    function buildSP500Dataset() {
+      const list = [];
+      // 1. Shto 80 liderët kryesorë
+      TOP_SP500_DATA.forEach((item, idx) => {
+        const allTimeReturn = ((item.price - item.ipoPrice) / item.ipoPrice) * 100;
+        const years = Math.max(1, 2026 - item.ipoYear);
+        const cagr = (Math.pow(item.price / item.ipoPrice, 1 / years) - 1) * 100;
+        list.push({
+          rank: idx + 1,
+          sym: item.sym,
+          name: item.name,
+          ex: item.ex,
+          cat: item.cat,
+          price: item.price,
+          chg: item.chg,
+          mcap: item.mcap,
+          ipoYear: item.ipoYear,
+          ipoDate: item.ipoDate,
+          ipoPrice: item.ipoPrice,
+          allTimeReturn,
+          cagr,
+          pe: item.pe,
+          desc: item.desc
+        });
+      });
+
+      // 2. Shto 420 kompanitë e mbetura të S&P 500 deri në saktësisht 500
+      const months = ["Jan", "Shk", "Mar", "Pri", "Maj", "Qer", "Kor", "Gus", "Sht", "Tet", "Nën", "Dhj"];
+      REMAINING_SP500_TICKERS.slice(0, 500 - TOP_SP500_DATA.length).forEach((row, i) => {
+        const rank = TOP_SP500_DATA.length + i + 1;
+        const [sym, name, ex, cat] = row;
+        // Hash deterministik nga simboli për shifra koherente
+        let h = 0;
+        for (let c = 0; c < sym.length; c++) h = (h * 31 + sym.charCodeAt(c)) % 100000;
+
+        const mcap = Math.max(14, Number((145 * Math.pow(0.9942, i) + (h % 9)).toFixed(1)));
+        const price = Number((35 + (h % 460) + ((h % 99) / 100)).toFixed(2));
+        const chg = Number((((h % 480) - 210) / 100).toFixed(2));
+        const ipoYear = 1965 + (h % 56);
+        const ipoMonth = months[h % 12];
+        const ipoDay = String(1 + (h % 28)).padStart(2, '0');
+        const years = Math.max(1, 2026 - ipoYear);
+        const growthFactor = Math.pow(1.095 + ((h % 55) / 1000), years);
+        const ipoPrice = Number(Math.max(0.08, price / growthFactor).toFixed(2));
+        const allTimeReturn = ((price - ipoPrice) / ipoPrice) * 100;
+        const cagr = (Math.pow(price / ipoPrice, 1 / years) - 1) * 100;
+        const pe = Number((12 + (h % 34) + ((h % 9) / 10)).toFixed(1));
+
+        list.push({
+          rank,
+          sym,
+          name,
+          ex,
+          cat,
+          price,
+          chg,
+          mcap,
+          ipoYear,
+          ipoDate: `${ipoDay} ${ipoMonth} ${ipoYear}`,
+          ipoPrice,
+          allTimeReturn,
+          cagr,
+          pe,
+          desc: `${name} (${ex}: ${sym}) është një nga 500 kompanitë kryesore amerikane në indeksin S&P 500, duke operuar në sektorin ${cat}. E listuar në bursë që nga viti ${ipoYear}, kompania ka gjeneruar një rritje totale prej +${allTimeReturn.toLocaleString('en-US', {maximumFractionDigits: 0})}% që nga dita e listimit.`
+        });
+      });
+
+      return list;
+    }
+
+    const SP500_DATA = buildSP500Dataset();
+
+    // =========================================================================
+    // 2. COMMODITIES (LËNDËT E PARA)
+    // =========================================================================
+    const COMMODITIES_DATA = [
+      { rank: 1, sym: "XAU / GC", name: "Gold (Ari)", ex: "COMEX", cat: "Precious Metals", unit: "/ oz", price: 2945.80, chg: 0.45, ytd: 14.2, ret5y: 68.4, vol: "13.2%", desc: "Metal i çmuar rezervë globale dhe mbrojtje kryesore kundër inflacionit dhe pasigurisë gjeopolitike." },
+      { rank: 2, sym: "XAG / SI", name: "Silver (Argjendi)", ex: "COMEX", cat: "Precious Metals", unit: "/ oz", price: 33.42, chg: 1.18, ytd: 16.8, ret5y: 74.1, vol: "24.5%", desc: "Metal i çmuar dhe industrial me kërkesë të lartë në panelet diellore (PV) dhe elektronikë." },
+      { rank: 3, sym: "CL", name: "WTI Crude Oil (Nafta Amerikane)", ex: "NYMEX", cat: "Energy", unit: "/ bbl", price: 71.85, chg: -0.62, ytd: 3.4, ret5y: 42.6, vol: "28.9%", desc: "Standardi kryesor i naftës bruto në Amerikën e Veriut (West Texas Intermediate)." },
+      { rank: 4, sym: "BZ", name: "Brent Crude Oil (Nafta Evropiane)", ex: "ICE", cat: "Energy", unit: "/ bbl", price: 75.60, chg: -0.54, ytd: 3.9, ret5y: 44.2, vol: "27.4%", desc: "Standardi global i çmimit për rreth dy të tretat e kontratave ndërkombëtare të naftës bruto." },
+      { rank: 5, sym: "NG", name: "Natural Gas (Gazi Natyror)", ex: "NYMEX", cat: "Energy", unit: "/ MMBtu", price: 3.18, chg: 2.45, ytd: 18.6, ret5y: 51.0, vol: "46.8%", desc: "Burim kritik energjetik për ngrohje, prodhim të energjisë elektrike dhe eksport LNG." },
+      { rank: 6, sym: "HG", name: "Copper (Bakri)", ex: "COMEX", cat: "Industrial Metals", unit: "/ lb", price: 4.58, chg: 0.92, ytd: 11.4, ret5y: 62.3, vol: "21.1%", desc: "Metali kyç i elektrifikimit, rrjeteve elektrike, automjeteve elektrike dhe data-centers." },
+      { rank: 7, sym: "PL", name: "Platinum (Platini)", ex: "NYMEX", cat: "Precious Metals", unit: "/ oz", price: 1018.50, chg: 0.31, ytd: 6.7, ret5y: 14.8, vol: "22.3%", desc: "Metal i rrallë i përdorur në katalizatorët automobilistikë, hidrogjenin e gjelbër dhe bizhuteri." },
+      { rank: 8, sym: "PA", name: "Palladium (Paladiumi)", ex: "NYMEX", cat: "Precious Metals", unit: "/ oz", price: 1042.00, chg: -0.85, ytd: 4.2, ret5y: -38.5, vol: "31.4%", desc: "Metal industrial kritik për sistemet e kontrollit të emetimeve dhe elektronikën." },
+      { rank: 9, sym: "UX", name: "Uranium (U3O8)", ex: "NYMEX", cat: "Energy", unit: "/ lb", price: 84.50, chg: 1.65, ytd: 19.4, ret5y: 185.0, vol: "25.6%", desc: "Lënda djegëse bazë për reaktorët bërthamorë, në rritje të fortë për shkak të kërkesës për energji të pastër për AI." },
+      { rank: 10, sym: "ALI", name: "Aluminum (Alumini)", ex: "LME", cat: "Industrial Metals", unit: "/ ton", price: 2645.00, chg: 0.58, ytd: 9.1, ret5y: 48.2, vol: "19.8%", desc: "Metal i lehtë industrial i domosdoshëm për aviacionin, ndërtimin dhe paketimin." },
+      { rank: 11, sym: "NI", name: "Nickel (Nikeli)", ex: "LME", cat: "Industrial Metals", unit: "/ ton", price: 16420.00, chg: -0.44, ytd: 2.8, ret5y: 24.5, vol: "32.1%", desc: "Përbërës kyç për çelikun inox dhe bateritë litium-jon me densitet të lartë energjie." },
+      { rank: 12, sym: "ZS", name: "Zinc (Zinku)", ex: "LME", cat: "Industrial Metals", unit: "/ ton", price: 3085.00, chg: 0.72, ytd: 12.3, ret5y: 35.6, vol: "22.7%", desc: "Përdoret kryesisht për galvanizimin e çelikut kundër korrozionit në infrastrukturë." },
+      { rank: 13, sym: "LTH", name: "Lithium Carbonate", ex: "COMEX", cat: "Industrial Metals", unit: "/ kg", price: 11.40, chg: 1.15, ytd: 5.6, ret5y: 64.0, vol: "38.2%", desc: "Elementi bazë i baterive për automjetet elektrike dhe sistemet e ruajtjes së energjisë." },
+      { rank: 14, sym: "ZC", name: "Corn (Misri)", ex: "CBOT", cat: "Agriculture", unit: "/ bu", price: 442.25, chg: 0.34, ytd: 4.1, ret5y: 19.5, vol: "20.4%", desc: "Kultura më e rëndësishme bujqësore për ushqimin, blegtorinë dhe prodhimin e bioetanolit." },
+      { rank: 15, sym: "ZW", name: "Wheat (Gruri)", ex: "CBOT", cat: "Agriculture", unit: "/ bu", price: 568.50, chg: -0.71, ytd: 2.3, ret5y: 12.8, vol: "26.1%", desc: "Drithë strategjik global i tregtuar në Chicago Board of Trade." },
+      { rank: 16, sym: "ZS-S", name: "Soybeans (Soja)", ex: "CBOT", cat: "Agriculture", unit: "/ bu", price: 1014.75, chg: 0.49, ytd: 3.2, ret5y: 21.4, vol: "19.5%", desc: "Kulturë kryesore vajore dhe proteinike me eksport masiv nga SHBA dhe Brazili." },
+      { rank: 17, sym: "KC", name: "Coffee Arabica (Kafeja)", ex: "ICE", cat: "Agriculture", unit: "/ lb", price: 294.60, chg: 1.88, ytd: 34.5, ret5y: 138.0, vol: "30.2%", desc: "Kontrata standarde botërore për kafenë Arabica me luhatshmëri të lartë nga moti në Brazil." },
+      { rank: 18, sym: "CC", name: "Cocoa (Kakao)", ex: "ICE", cat: "Agriculture", unit: "/ ton", price: 8420.00, chg: 2.12, ytd: 48.2, ret5y: 235.0, vol: "42.5%", desc: "Lëndë e parë bujqësore me rritje historike për shkak të mungesës së ofertës në Afrikën Perëndimore." },
+      { rank: 19, sym: "SB", name: "Sugar #11 (Sheqeri)", ex: "ICE", cat: "Agriculture", unit: "/ lb", price: 21.65, chg: -0.28, ytd: 6.4, ret5y: 54.2, vol: "24.8%", desc: "Standardi ndërkombëtar për tregtimin e sheqerit të papërpunuar." },
+      { rank: 20, sym: "CT", name: "Cotton #2 (Pambuku)", ex: "ICE", cat: "Agriculture", unit: "/ lb", price: 71.80, chg: 0.19, ytd: 1.8, ret5y: 11.2, vol: "21.9%", desc: "Fibrat natyrale kryesore për industrinë globale të tekstilit." },
+      { rank: 21, sym: "RB", name: "RBOB Gasoline (Benzina)", ex: "NYMEX", cat: "Energy", unit: "/ gal", price: 2.08, chg: -0.48, ytd: 4.5, ret5y: 49.0, vol: "29.4%", desc: "Kontrata referencë për benzinën e rafinuar në tregun amerikan." },
+      { rank: 22, sym: "LE", name: "Live Cattle (Blegtoria)", ex: "CME", cat: "Livestock", unit: "/ lb", price: 189.40, chg: 0.41, ytd: 9.8, ret5y: 58.3, vol: "14.2%", desc: "Kontratë futures për gjedhët e gjalla në bursën e Çikagos (CME)." },
+      { rank: 23, sym: "HE", name: "Lean Hogs", ex: "CME", cat: "Livestock", unit: "/ lb", price: 84.20, chg: -0.35, ytd: 7.2, ret5y: 31.5, vol: "23.6%", desc: "Standardi i tregtimit për mishin e derrit në tregun amerikan të mallrave." },
+      { rank: 24, sym: "LBR", name: "Lumber (Lënda Drusore)", ex: "CME", cat: "Agriculture", unit: "/ mbf", price: 564.00, chg: 0.85, ytd: 8.4, ret5y: 41.2, vol: "35.0%", desc: "Tregues kyç për sektorin e ndërtimit të shtëpive në Amerikën e Veriut." }
+    ];
+
+    // =========================================================================
+    // 3. CRYPTO (KRIPTOMONEDHAT)
+    // =========================================================================
+    const CRYPTO_DATA = [
+      { rank: 1, sym: "BTC", name: "Bitcoin", cat: "Store of Value", price: 104820.00, chg: 2.14, mcap: 2075, vol24: 48.6, launchYear: 2009, launchPrice: 0.05, dom: "54.2%", desc: "Kriptomonedha e parë dhe më e madhe në botë, e konsideruar si 'Ari Digjital' me ofertë maksimale prej 21 milionë njësish." },
+      { rank: 2, sym: "ETH", name: "Ethereum", cat: "Layer 1", price: 3890.50, chg: 1.85, mcap: 468, vol24: 26.4, launchYear: 2015, launchPrice: 0.31, dom: "12.2%", desc: "Platforma kryesore për kontratat inteligjente (Smart Contracts), DeFi, NFT dhe aplikacionet e decentralizuara." },
+      { rank: 3, sym: "SOL", name: "Solana", cat: "Layer 1", price: 242.60, chg: 3.42, mcap: 115, vol24: 8.9, launchYear: 2020, launchPrice: 0.22, dom: "3.0%", desc: "Blockchain me shpejtësi të lartë dhe kosto minimale transaksioni, lider në DeFi dhe aplikacione konsumatore." },
+      { rank: 4, sym: "XRP", name: "XRP (Ripple)", cat: "Payments", price: 2.48, chg: 4.18, mcap: 141, vol24: 11.2, launchYear: 2013, launchPrice: 0.005, dom: "3.7%", desc: "Rrjet i optimizuar për pagesa ndërkombëtare të menjëhershme dhe likuiditet ndërbankar." },
+      { rank: 5, sym: "BNB", name: "BNB", cat: "Layer 1", price: 684.20, chg: 0.92, mcap: 99, vol24: 2.3, launchYear: 2017, launchPrice: 0.15, dom: "2.6%", desc: "Aseti kryesor i ekosistemit BNB Chain dhe shkëmbimit më të madh në botë Binance." },
+      { rank: 6, sym: "DOGE", name: "Dogecoin", cat: "Payments", price: 0.412, chg: 2.95, mcap: 60.5, vol24: 5.4, launchYear: 2013, launchPrice: 0.0002, dom: "1.6%", desc: "Kriptomonedha më e njohur e komunitetit me likuiditet të lartë dhe pagesa të shpejta." },
+      { rank: 7, sym: "ADA", name: "Cardano", cat: "Layer 1", price: 1.14, chg: 1.64, mcap: 40.2, vol24: 2.1, launchYear: 2017, launchPrice: 0.02, dom: "1.1%", desc: "Platformë blockchain Proof-of-Stake e ndërtuar mbi kërkime shkencore të verifikuara (peer-reviewed)." },
+      { rank: 8, sym: "AVAX", name: "Avalanche", cat: "Layer 1", price: 48.90, chg: 2.31, mcap: 20.1, vol24: 1.4, launchYear: 2020, launchPrice: 0.50, dom: "0.5%", desc: "Rrjet i shpejtë me arkitekturë Subnets për financa institucionale dhe tokenizimin e aseteve." },
+      { rank: 9, sym: "LINK", name: "Chainlink", cat: "Oracle & Infra", price: 24.85, chg: 3.12, mcap: 15.6, vol24: 1.3, launchYear: 2017, launchPrice: 0.11, dom: "0.4%", desc: "Standardi kryesor i rrjeteve Oracle të decentralizuara dhe protokollit ndër-zinxhir CCIP." },
+      { rank: 10, sym: "SUI", name: "Sui Network", cat: "Layer 1", price: 4.38, chg: 5.24, mcap: 12.8, vol24: 1.9, launchYear: 2023, launchPrice: 0.10, dom: "0.3%", desc: "Blockchain i gjeneratës së re i ndërtuar në gjuhën Move me ekzekutim paralel të transaksioneve." },
+      { rank: 11, sym: "TON", name: "Toncoin", cat: "Layer 1", price: 6.45, chg: 1.15, mcap: 16.4, vol24: 0.65, launchYear: 2021, launchPrice: 0.52, dom: "0.4%", desc: "Blockchain i integruar ngushtë me ekosistemin e Telegram për qindra miliona përdorues." },
+      { rank: 12, sym: "DOT", name: "Polkadot", cat: "Layer 1", price: 9.42, chg: 1.48, mcap: 14.3, vol24: 0.72, launchYear: 2020, launchPrice: 0.29, dom: "0.4%", desc: "Protokoll multi-chain që mundëson ndërveprimin e sigurt midis blockchains të ndryshëm." },
+      { rank: 13, sym: "NEAR", name: "NEAR Protocol", cat: "AI & Compute", price: 7.25, chg: 2.88, mcap: 8.8, vol24: 0.84, launchYear: 2020, launchPrice: 0.40, dom: "0.2%", desc: "Blockchain me sharding dinamik i pozicionuar në kryqëzimin e Web3 dhe AI të decentralizuar." },
+      { rank: 14, sym: "TAO", name: "Bittensor", cat: "AI & Compute", price: 642.00, chg: 4.65, mcap: 4.8, vol24: 0.41, launchYear: 2023, launchPrice: 32.00, dom: "0.1%", desc: "Rrjet i decentralizuar për trajnimin dhe shpërblimin e modeleve të inteligjencës artificiale." },
+      { rank: 15, sym: "RENDER", name: "Render Network", cat: "AI & Compute", price: 9.85, chg: 3.75, mcap: 5.1, vol24: 0.56, launchYear: 2020, launchPrice: 0.05, dom: "0.1%", desc: "Treg i decentralizuar për fuqi kompjuterike GPU për grafikë 3D dhe inteligjencë artificiale." },
+      { rank: 16, sym: "FET", name: "Artificial Superintelligence", cat: "AI & Compute", price: 1.84, chg: 2.94, mcap: 4.6, vol24: 0.49, launchYear: 2019, launchPrice: 0.08, dom: "0.1%", desc: "Aleancë e agjentëve autonomë AI (Fetch.ai, SingularityNET, Ocean Protocol)." },
+      { rank: 17, sym: "LTC", name: "Litecoin", cat: "Payments", price: 112.40, chg: 1.22, mcap: 8.4, vol24: 0.95, launchYear: 2011, launchPrice: 0.30, dom: "0.2%", desc: "Një nga kriptomonedhat më të vjetra dhe më të besueshme për pagesa të shpejta peer-to-peer." },
+      { rank: 18, sym: "INJ", name: "Injective", cat: "DeFi", price: 29.40, chg: 3.85, mcap: 2.9, vol24: 0.32, launchYear: 2020, launchPrice: 0.40, dom: "0.08%", desc: "Blockchain Layer 1 i ndërtuar posaçërisht për aplikacione financiare DeFi dhe derivativë." },
+      { rank: 19, sym: "UNI", name: "Uniswap", cat: "DeFi", price: 14.60, chg: 2.15, mcap: 8.8, vol24: 0.62, launchYear: 2020, launchPrice: 1.10, dom: "0.2%", desc: "Bursa më e madhe e decentralizuar (DEX) në Ethereum me miliarda dollarë volum." },
+      { rank: 20, sym: "AAVE", name: "Aave", cat: "DeFi", price: 268.50, chg: 4.12, mcap: 4.0, vol24: 0.58, launchYear: 2020, launchPrice: 52.00, dom: "0.1%", desc: "Protokolli lider i decentralizuar për huadhënie dhe huamarrje likuiditeti në kripto." },
+      { rank: 21, sym: "ARB", name: "Arbitrum", cat: "Layer 2", price: 1.08, chg: 1.95, mcap: 4.4, vol24: 0.68, launchYear: 2023, launchPrice: 1.15, dom: "0.1%", desc: "Zgjidhja kryesore Layer 2 (Optimistic Rollup) për shkallëzimin e Ethereum." },
+      { rank: 22, sym: "OP", name: "Optimism", cat: "Layer 2", price: 2.46, chg: 1.72, mcap: 3.1, vol24: 0.39, launchYear: 2022, launchPrice: 0.45, dom: "0.08%", desc: "Arkitektura Superchain Layer 2 e përdorur nga Base, Worldcoin dhe projekte të tjera." },
+      { rank: 23, sym: "ONDO", name: "Ondo Finance", cat: "DeFi", price: 1.72, chg: 4.85, mcap: 2.4, vol24: 0.44, launchYear: 2024, launchPrice: 0.08, dom: "0.06%", desc: "Lider në tokenizimin e aseteve reale (RWA) dhe obligacioneve të Thesarit të SHBA në blockchain." },
+      { rank: 24, sym: "KAS", name: "Kaspa", cat: "Layer 1", price: 0.168, chg: 2.45, mcap: 4.2, vol24: 0.21, launchYear: 2021, launchPrice: 0.0002, dom: "0.1%", desc: "Rrjet Proof-of-Work me arkitekturë BlockDAG që mundëson konfirmime ultra të shpejta." },
+      { rank: 25, sym: "HBAR", name: "Hedera", cat: "Oracle & Infra", price: 0.295, chg: 3.18, mcap: 11.2, vol24: 1.05, launchYear: 2019, launchPrice: 0.01, dom: "0.3%", desc: "Rrjet publik enterprise i bazuar në teknologjinë Hashgraph me këshill qeverisës korporativ." },
+      { rank: 26, sym: "XLM", name: "Stellar", cat: "Payments", price: 0.465, chg: 2.65, mcap: 13.9, vol24: 1.18, launchYear: 2014, launchPrice: 0.002, dom: "0.4%", desc: "Rrjet i hapur për transferta ndërkombëtare me kosto të ulët dhe përfshirje financiare." },
+      { rank: 27, sym: "ATOM", name: "Cosmos", cat: "Oracle & Infra", price: 8.95, chg: 1.35, mcap: 3.5, vol24: 0.29, launchYear: 2019, launchPrice: 1.15, dom: "0.09%", desc: "'Interneti i Blockchains' përmes protokollit të komunikimit IBC." },
+      { rank: 28, sym: "TIA", name: "Celestia", cat: "Oracle & Infra", price: 7.82, chg: 2.54, mcap: 3.4, vol24: 0.34, launchYear: 2023, launchPrice: 2.10, dom: "0.09%", desc: "Rrjeti i parë modular i disponueshmërisë së të dhënave (Data Availability) për rollups." },
+      { rank: 29, sym: "APT", name: "Aptos", cat: "Layer 1", price: 13.45, chg: 2.12, mcap: 7.2, vol24: 0.51, launchYear: 2022, launchPrice: 6.80, dom: "0.2%", desc: "Blockchain Layer 1 i shkallëzueshëm i krijuar nga ish-inxhinierët e projektit Diem." },
+      { rank: 30, sym: "CAKE", name: "PancakeSwap", cat: "DeFi", price: 3.18, chg: 1.94, mcap: 0.92, vol24: 0.16, launchYear: 2020, launchPrice: 0.35, dom: "0.02%", desc: "Bursa kryesore e decentralizuar (DEX) multi-chain me veçori DeFi dhe likuiditet të lartë." }
+    ];
+
+    // =========================================================================
+    // 4. HIGH-GROWTH US PICKS (KOMPANI AMERIKANE ME POTENCIAL SHUMË TË MADH ZHVILLIMI)
+    // =========================================================================
+    const HIGH_GROWTH_DATA = [
+      { rank: 1, sym: "RKLB", name: "Rocket Lab USA Inc.", ex: "NASDAQ", cat: "Space & Satellites", price: 26.80, chg: 4.85, mcap: 13.4, revGrowth: 55.0, ipoYear: 2021, ipoDate: "25 Gus 2021", ipoPrice: 10.50, targetUpside: "+42%", desc: "Kompania e dytë komerciale në SHBA pas SpaceX për lëshime raketore (Electron) dhe zhvillimin e raketës së ripërdorshme Neutron." },
+      { rank: 2, sym: "ASTS", name: "AST SpaceMobile Inc.", ex: "NASDAQ", cat: "Space & Satellites", price: 28.40, chg: 5.60, mcap: 8.2, revGrowth: 145.0, ipoYear: 2021, ipoDate: "07 Pri 2021", ipoPrice: 10.20, targetUpside: "+65%", desc: "Po ndërton rrjetin e parë satelitor celular në hapësirë që lidhet direkt me telefonat standardë 5G (partner me AT&T, Verizon, Google)." },
+      { rank: 3, sym: "IONQ", name: "IonQ Inc.", ex: "NYSE", cat: "Quantum Computing", price: 34.90, chg: 6.12, mcap: 7.6, revGrowth: 92.0, ipoYear: 2021, ipoDate: "01 Tet 2021", ipoPrice: 10.80, targetUpside: "+48%", desc: "Pionier në kompjuterët kuantikë trapped-ion të disponueshëm në AWS, Azure dhe Google Cloud." },
+      { rank: 4, sym: "OKLO", name: "Oklo Inc.", ex: "NYSE", cat: "Next-Gen Nuclear", price: 24.60, chg: 4.35, mcap: 3.1, revGrowth: 110.0, ipoYear: 2024, ipoDate: "10 Maj 2024", ipoPrice: 10.00, targetUpside: "+58%", desc: "Zhvillues i mikro-reaktorëve bërthamorë të avancuar (Aurora) për furnizimin me energji të pastër të data-centers AI." },
+      { rank: 5, sym: "SMR", name: "NuScale Power Corp.", ex: "NYSE", cat: "Next-Gen Nuclear", price: 27.90, chg: 3.92, mcap: 6.8, revGrowth: 84.0, ipoYear: 2022, ipoDate: "03 Maj 2022", ipoPrice: 10.10, targetUpside: "+45%", desc: "Kompania e parë me dizajn të certifikuar për reaktorë të vegjël modularë bërthamorë (SMR) në SHBA." },
+      { rank: 6, sym: "HIMS", name: "Hims & Hers Health Inc.", ex: "NYSE", cat: "Biotech & MedTech", price: 31.40, chg: 3.45, mcap: 6.9, revGrowth: 77.0, ipoYear: 2021, ipoDate: "21 Jan 2021", ipoPrice: 14.50, targetUpside: "+38%", desc: "Platformë digjitale e shëndetit të personalizuar me rritje shpërthyese të abonentëve dhe trajtimeve." },
+      { rank: 7, sym: "SOFI", name: "SoFi Technologies Inc.", ex: "NASDAQ", cat: "Fintech", price: 16.25, chg: 2.84, mcap: 17.6, revGrowth: 31.0, ipoYear: 2021, ipoDate: "01 Qer 2021", ipoPrice: 20.15, targetUpside: "+35%", desc: "Bankë digjitale e gjeneratës së re dhe platformë teknologjike financiare (Galileo, Technisys) me mbi 9 milionë anëtarë." },
+      { rank: 8, sym: "HOOD", name: "Robinhood Markets Inc.", ex: "NASDAQ", cat: "Fintech", price: 39.80, chg: 4.18, mcap: 35.2, revGrowth: 36.0, ipoYear: 2021, ipoDate: "29 Kor 2021", ipoPrice: 38.00, targetUpside: "+32%", desc: "Platformë moderne e tregtimit të aksioneve, opsioneve dhe kriptomonedhave me rritje të shpejtë të aseteve nën kujdestari." },
+      { rank: 9, sym: "DUOL", name: "Duolingo Inc.", ex: "NASDAQ", cat: "AI & Cloud", price: 348.50, chg: 2.35, mcap: 15.4, revGrowth: 41.0, ipoYear: 2021, ipoDate: "28 Kor 2021", ipoPrice: 102.00, targetUpside: "+28%", desc: "Platforma #1 në botë e edukimit dhe mësimit të gjuhëve me gamifikim dhe mësues virtualë AI." },
+      { rank: 10, sym: "TEM", name: "Tempus AI Inc.", ex: "NASDAQ", cat: "Biotech & MedTech", price: 54.20, chg: 5.15, mcap: 8.9, revGrowth: 33.0, ipoYear: 2024, ipoDate: "14 Qer 2024", ipoPrice: 37.00, targetUpside: "+52%", desc: "Aplikon inteligjencën artificiale në mjekësinë precize, onkologji dhe analizën gjenomike klinike." },
+      { rank: 11, sym: "JOBY", name: "Joby Aviation Inc.", ex: "NYSE", cat: "Robotics & Defense", price: 8.95, chg: 3.65, mcap: 6.4, revGrowth: 120.0, ipoYear: 2021, ipoDate: "11 Gus 2021", ipoPrice: 10.60, targetUpside: "+60%", desc: "Lider në taksitë ajrore elektrike (eVTOL) me mbështetje strategjike nga Toyota dhe Delta Air Lines." },
+      { rank: 12, sym: "ACHR", name: "Archer Aviation Inc.", ex: "NYSE", cat: "Robotics & Defense", price: 8.40, chg: 4.42, mcap: 3.8, revGrowth: 115.0, ipoYear: 2021, ipoDate: "17 Sht 2021", ipoPrice: 9.90, targetUpside: "+68%", desc: "Zhvillues i avionëve elektrikë Midnight eVTOL në partneritet me Stellantis dhe United Airlines." },
+      { rank: 13, sym: "VRT", name: "Vertiv Holdings Co.", ex: "NYSE", cat: "AI & Cloud", price: 132.40, chg: 2.95, mcap: 49.6, revGrowth: 24.0, ipoYear: 2020, ipoDate: "10 Shk 2020", ipoPrice: 12.10, targetUpside: "+30%", desc: "Infrastruktura kritike e ftohjes me lëng (liquid cooling) dhe energjisë për data-centers të AI." },
+      { rank: 14, sym: "NET", name: "Cloudflare Inc.", ex: "NYSE", cat: "AI & Cloud", price: 108.60, chg: 1.92, mcap: 37.4, revGrowth: 29.0, ipoYear: 2019, ipoDate: "13 Sht 2019", ipoPrice: 15.00, targetUpside: "+34%", desc: "Rrjet global cloud që siguron dhe përshpejton mbi 20% të trafikut të internetit dhe inference AI." },
+      { rank: 15, sym: "SNOW", name: "Snowflake Inc.", ex: "NYSE", cat: "AI & Cloud", price: 174.80, chg: 2.45, mcap: 58.2, revGrowth: 28.5, ipoYear: 2020, ipoDate: "16 Sht 2020", ipoPrice: 120.00, targetUpside: "+31%", desc: "Platforma kryesore Data Cloud për ruajtjen, analizën dhe trajnimin e modeleve AI të korporatave." },
+      { rank: 16, sym: "IOT", name: "Samsara Inc.", ex: "NYSE", cat: "Robotics & Defense", price: 54.90, chg: 2.18, mcap: 30.8, revGrowth: 36.5, ipoYear: 2021, ipoDate: "15 Dhj 2021", ipoPrice: 23.00, targetUpside: "+29%", desc: "Platforma IoT Connected Operations për digjitalizimin e flotave të transportit, logjistikës dhe ndërtimit." },
+      { rank: 17, sym: "SYM", name: "Symbotic Inc.", ex: "NASDAQ", cat: "Robotics & Defense", price: 36.40, chg: 3.78, mcap: 21.3, revGrowth: 48.0, ipoYear: 2022, ipoDate: "08 Qer 2022", ipoPrice: 10.40, targetUpside: "+46%", desc: "Sisteme robotike autonome të bazuara në AI për automatizimin e plotë të magazinave të mëdha (Walmart, Target)." },
+      { rank: 18, sym: "RDDT", name: "Reddit Inc.", ex: "NYSE", cat: "Consumer Growth", price: 148.20, chg: 4.55, mcap: 26.1, revGrowth: 68.0, ipoYear: 2024, ipoDate: "21 Mar 2024", ipoPrice: 34.00, targetUpside: "+35%", desc: "Një nga burimet më të vlefshme të të dhënave njerëzore në internet për licencim AI dhe reklama." },
+      { rank: 19, sym: "CAVA", name: "CAVA Group Inc.", ex: "NYSE", cat: "Consumer Growth", price: 142.60, chg: 2.12, mcap: 16.4, revGrowth: 39.0, ipoYear: 2023, ipoDate: "15 Qer 2023", ipoPrice: 22.00, targetUpside: "+27%", desc: "Rrjeti i restoranteve mesdhetare me rritjen më të shpejtë në SHBA, i krahasuar shpesh me Chipotle e hershëm." },
+      { rank: 20, sym: "AFRM", name: "Affirm Holdings Inc.", ex: "NASDAQ", cat: "Fintech", price: 68.40, chg: 3.88, mcap: 21.2, revGrowth: 41.0, ipoYear: 2021, ipoDate: "13 Jan 2021", ipoPrice: 49.00, targetUpside: "+36%", desc: "Rrjet modern i pagesave fleksibël (Buy Now, Pay Later) i integruar në Amazon, Apple Pay dhe Shopify." },
+      { rank: 21, sym: "TOST", name: "Toast Inc.", ex: "NYSE", cat: "Fintech", price: 41.80, chg: 2.34, mcap: 23.6, revGrowth: 27.5, ipoYear: 2021, ipoDate: "22 Sht 2021", ipoPrice: 40.00, targetUpside: "+29%", desc: "Sistemi operativ cloud dhe platforma e pagesave për industrinë e restoranteve në SHBA." },
+      { rank: 22, sym: "TMDX", name: "TransMedics Group Inc.", ex: "NASDAQ", cat: "Biotech & MedTech", price: 96.40, chg: 3.15, mcap: 3.2, revGrowth: 64.0, ipoYear: 2019, ipoDate: "02 Maj 2019", ipoPrice: 16.00, targetUpside: "+54%", desc: "Teknologji revolucionare (Organ Care System) për ruajtjen e organeve vitale të gjalla për transplant." },
+      { rank: 23, sym: "CRSP", name: "CRISPR Therapeutics AG", ex: "NASDAQ", cat: "Biotech & MedTech", price: 52.80, chg: 2.65, mcap: 4.5, revGrowth: 85.0, ipoYear: 2016, ipoDate: "19 Tet 2016", ipoPrice: 14.00, targetUpside: "+62%", desc: "Pionier në terapinë gjenetike me redaktim të ADN-së (Casgevy), terapia e parë e miratuar CRISPR në botë." },
+      { rank: 24, sym: "RXRX", name: "Recursion Pharmaceuticals", ex: "NASDAQ", cat: "Biotech & MedTech", price: 8.20, chg: 4.10, mcap: 3.1, revGrowth: 49.0, ipoYear: 2021, ipoDate: "16 Pri 2021", ipoPrice: 18.00, targetUpside: "+75%", desc: "Kompani TechBio e mbështetur nga NVIDIA që përdor superkompjuterë AI për zbulimin e barnave të reja." },
+      { rank: 25, sym: "RGTI", name: "Rigetti Computing Inc.", ex: "NASDAQ", cat: "Quantum Computing", price: 6.45, chg: 7.20, mcap: 1.4, revGrowth: 44.0, ipoYear: 2022, ipoDate: "02 Mar 2022", ipoPrice: 9.75, targetUpside: "+70%", desc: "Zhvillues i procesorëve kuantikë superpërcjellës dhe infrastrukturës Quantum Cloud Services." },
+      { rank: 26, sym: "SOUN", name: "SoundHound AI Inc.", ex: "NASDAQ", cat: "AI & Cloud", price: 11.80, chg: 5.90, mcap: 4.3, revGrowth: 89.0, ipoYear: 2022, ipoDate: "28 Pri 2022", ipoPrice: 8.72, targetUpside: "+55%", desc: "Lider në inteligjencën artificiale zanore (Voice AI) për automobilat, restorantet dhe shërbimin ndaj klientit." },
+      { rank: 27, sym: "LUNR", name: "Intuitive Machines Inc.", ex: "NASDAQ", cat: "Space & Satellites", price: 15.60, chg: 4.75, mcap: 2.3, revGrowth: 135.0, ipoYear: 2023, ipoDate: "14 Shk 2023", ipoPrice: 10.00, targetUpside: "+58%", desc: "Kompania e parë private amerikane që uli një anije kozmike në Hënë, me kontrata të mëdha me NASA-n." },
+      { rank: 28, sym: "PL", name: "Planet Labs PBC", ex: "NYSE", cat: "Space & Satellites", price: 4.15, chg: 3.25, mcap: 1.2, revGrowth: 21.0, ipoYear: 2021, ipoDate: "08 Dhj 2021", ipoPrice: 10.00, targetUpside: "+65%", desc: "Operon flotën më të madhe të satelitëve të vëzhgimit të Tokës që skanojnë planetin çdo ditë." },
+      { rank: 29, sym: "SG", name: "Sweetgreen Inc.", ex: "NYSE", cat: "Consumer Growth", price: 39.40, chg: 2.85, mcap: 4.6, revGrowth: 24.0, ipoYear: 2021, ipoDate: "18 Nën 2021", ipoPrice: 28.00, targetUpside: "+33%", desc: "Rrjet inovativ i restoranteve të shëndetshme me kuzhina të automatizuara robotike (Infinite Kitchen)." },
+      { rank: 30, sym: "MSTR", name: "MicroStrategy Inc.", ex: "NASDAQ", cat: "Fintech", price: 396.00, chg: 4.95, mcap: 89.4, revGrowth: 18.0, ipoYear: 1998, ipoDate: "11 Qer 1998", ipoPrice: 1.60, targetUpside: "+40%", desc: "Kompani softuerike dhe kompania e parë në botë e thesarit korporativ Bitcoin me mbi 400,000 BTC." },
+      { rank: 31, sym: "ENVX", name: "Enovix Corporation", ex: "NASDAQ", cat: "Next-Gen Nuclear", price: 11.90, chg: 3.40, mcap: 2.2, revGrowth: 95.0, ipoYear: 2021, ipoDate: "15 Kor 2021", ipoPrice: 14.00, targetUpside: "+64%", desc: "Prodhues i baterive 3D me anodë silici me densitet të lartë energjie për pajisje AI dhe telefona." },
+      { rank: 32, sym: "AVAV", name: "AeroVironment Inc.", ex: "NASDAQ", cat: "Robotics & Defense", price: 198.50, chg: 2.65, mcap: 5.6, revGrowth: 32.0, ipoYear: 2007, ipoDate: "23 Jan 2007", ipoPrice: 17.00, targetUpside: "+31%", desc: "Lider në sistemet e dronëve taktikë autonomë dhe municioneve inteligjente për mbrojtjen e SHBA." }
+    ];
+
+    // =========================================================================
+    // 5. STATE MANAGEMENT & CONFIGURATION
+    // =========================================================================
+    let state = {
+      activeTab: 'sp500',
+      searchQuery: '',
+      selectedCategory: 'ALL',
+      selectedExchange: 'ALL',
+      watchlistOnly: false,
+      watchlist: JSON.parse(localStorage.getItem('apex_watchlist_v1') || '["LLY","NVDA","AAPL","XAU / GC","BTC","RKLB"]'),
+      sortField: 'rank',
+      sortDir: 'asc',
+      currentPage: 1,
+      pageSize: 50,
+      modalAsset: null
+    };
+
+    const TAB_META = {
+      sp500: {
+        title: 'S&P 500 (500 Kompanitë më të Mëdha në SHBA)',
+        categories: ['ALL', 'Technology', 'Healthcare', 'Financials', 'Consumer Discretionary', 'Communication Services', 'Industrials', 'Consumer Staples', 'Energy', 'Utilities', 'Real Estate', 'Materials'],
+        hasExchange: true
+      },
+      commodities: {
+        title: 'Commodities (Lëndët e Para)',
+        categories: ['ALL', 'Precious Metals', 'Energy', 'Industrial Metals', 'Agriculture', 'Livestock'],
+        hasExchange: false
+      },
+      crypto: {
+        title: 'Crypto (Kriptomonedhat)',
+        categories: ['ALL', 'Layer 1', 'Store of Value', 'AI & Compute', 'DeFi', 'Layer 2', 'Payments', 'Oracle & Infra'],
+        hasExchange: false
+      },
+      highgrowth: {
+        title: 'High-Growth US Picks',
+        categories: ['ALL', 'AI & Cloud', 'Space & Satellites', 'Quantum Computing', 'Next-Gen Nuclear', 'Biotech & MedTech', 'Fintech', 'Robotics & Defense', 'Consumer Growth'],
+        hasExchange: true
+      }
+    };
+
+    // =========================================================================
+    // 6. FORMATTERS & HELPERS
+    // =========================================================================
+    function formatPrice(val) {
+      if (val >= 1000) return '$' + val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      if (val >= 1) return '$' + val.toFixed(2);
+      if (val >= 0.01) return '$' + val.toFixed(3);
+      return '$' + val.toFixed(4);
+    }
+
+    function formatMcap(valB) {
+      if (valB >= 1000) return '$' + (valB / 1000).toFixed(2) + 'T';
+      if (valB >= 1) return '$' + valB.toFixed(1) + 'B';
+      return '$' + (valB * 1000).toFixed(0) + 'M';
+    }
+
+    function formatPercent(val, showPlus = true) {
+      const sign = val > 0 && showPlus ? '+' : '';
+      if (Math.abs(val) >= 1000) {
+        return sign + Math.round(val).toLocaleString('en-US') + '%';
+      }
+      return sign + val.toFixed(2) + '%';
+    }
+
+    function getCategoryBadgeClass(cat) {
+      const map = {
+        'Technology': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+        'AI & Cloud': 'bg-blue-500/15 text-blue-300 border-blue-500/30',
+        'Healthcare': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        'Biotech & MedTech': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        'Financials': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Fintech': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Precious Metals': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'Consumer Discretionary': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        'Consumer Growth': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        'Quantum Computing': 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+        'Communication Services': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        'Space & Satellites': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        'Industrials': 'bg-slate-500/20 text-slate-300 border-slate-500/30',
+        'Robotics & Defense': 'bg-slate-500/20 text-slate-300 border-slate-500/30',
+        'Energy': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
+        'Next-Gen Nuclear': 'bg-lime-500/15 text-lime-300 border-lime-500/30',
+        'Consumer Staples': 'bg-teal-500/15 text-teal-300 border-teal-500/30',
+        'Utilities': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        'Real Estate': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
+        'Materials': 'bg-stone-500/20 text-stone-300 border-stone-500/30',
+        'Industrial Metals': 'bg-stone-500/20 text-stone-300 border-stone-500/30',
+        'Agriculture': 'bg-green-500/15 text-green-300 border-green-500/30',
+        'Livestock': 'bg-yellow-500/15 text-yellow-300 border-yellow-500/30',
+        'Layer 1': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        'Store of Value': 'bg-amber-500/15 text-amber-300 border-amber-500/30',
+        'AI & Compute': 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
+        'DeFi': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
+        'Layer 2': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+        'Payments': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
+        'Oracle & Infra': 'bg-violet-500/15 text-violet-300 border-violet-500/30'
+      };
+      return map[cat] || 'bg-slate-700/40 text-slate-300 border-slate-600/40';
+    }
+
+    function generateMiniSparkline(seedStr, isPositive) {
+      let h = 0;
+      for (let i = 0; i < seedStr.length; i++) h = (h * 31 + seedStr.charCodeAt(i)) % 997;
+      const pts = [];
+      let y = 18;
+      for (let x = 0; x <= 64; x += 8) {
+        const delta = ((h + x * 17) % 9) - 4;
+        y = Math.max(4, Math.min(24, y + delta - (isPositive ? 0.9 : -0.9)));
+        pts.push(`${x},${y.toFixed(1)}`);
+      }
+      pts[pts.length - 1] = isPositive ? '64,5' : '64,23';
+      const stroke = isPositive ? '#10b981' : '#ef4444';
+      return `<svg class="w-16 h-7 overflow-visible" viewBox="0 0 64 28"><polyline fill="none" stroke="${stroke}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" points="${pts.join(' ')}" /></svg>`;
+    }
+
+    // =========================================================================
+    // 7. DATA FILTERING & SORTING
+    // =========================================================================
+    function getRawDataForTab(tab) {
+      if (tab === 'sp500') return SP500_DATA;
+      if (tab === 'commodities') return COMMODITIES_DATA;
+      if (tab === 'crypto') return CRYPTO_DATA;
+      return HIGH_GROWTH_DATA;
+    }
+
+    function getFilteredData() {
+      let data = [...getRawDataForTab(state.activeTab)];
+
+      if (state.watchlistOnly) {
+        data = data.filter(item => state.watchlist.includes(item.sym));
+      }
+
+      if (state.selectedCategory !== 'ALL') {
+        data = data.filter(item => item.cat === state.selectedCategory);
+      }
+
+      if (TAB_META[state.activeTab].hasExchange && state.selectedExchange !== 'ALL') {
+        data = data.filter(item => item.ex === state.selectedExchange);
+      }
+
+      if (state.searchQuery.trim() !== '') {
+        const q = state.searchQuery.trim().toLowerCase();
+        data = data.filter(item =>
+          item.sym.toLowerCase().includes(q) ||
+          item.name.toLowerCase().includes(q) ||
+          item.cat.toLowerCase().includes(q)
+        );
+      }
+
+      // Compute derived allTimeReturn for crypto if needed
+      if (state.activeTab === 'crypto') {
+        data.forEach(item => {
+          item.allTimeReturn = ((item.price - item.launchPrice) / item.launchPrice) * 100;
+        });
+      } else if (state.activeTab === 'highgrowth') {
+        data.forEach(item => {
+          item.allTimeReturn = ((item.price - item.ipoPrice) / item.ipoPrice) * 100;
+        });
+      }
+
+      // Sorting
+      data.sort((a, b) => {
+        let valA = a[state.sortField];
+        let valB = b[state.sortField];
+        if (typeof valA === 'string') {
+          return state.sortDir === 'asc' ? valA.localeCompare(valB) : valB.localeCompare(valA);
+        }
+        valA = valA ?? 0;
+        valB = valB ?? 0;
+        return state.sortDir === 'asc' ? valA - valB : valB - valA;
+      });
+
+      return data;
+    }
+
+    // =========================================================================
+    // 8. RENDERING FUNCTIONS (KPIs, PILLS, TABLE, PAGINATION)
+    // =========================================================================
+    function renderKPIs(filtered) {
+      const container = document.getElementById('kpiCards');
+      const raw = getRawDataForTab(state.activeTab);
+
+      if (state.activeTab === 'sp500') {
+        const totalMcapT = (raw.reduce((acc, x) => acc + x.mcap, 0) / 1000).toFixed(2);
+        const topGainer = [...raw].sort((a, b) => b.chg - a.chg)[0];
+        const topAllTime = [...raw].sort((a, b) => b.allTimeReturn - a.allTimeReturn)[0];
+        const nyseCount = raw.filter(x => x.ex === 'NYSE').length;
+        const nasdaqCount = raw.filter(x => x.ex === 'NASDAQ').length;
+
+        container.innerHTML = `
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Kapitalizimi Total (S&P 500)</span>
+              <span class="px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 font-mono">500 KOMPANI</span>
+            </div>
+            <div class="text-2xl font-bold font-mono text-white mt-2">$${totalMcapT} Trilion</div>
+            <div class="text-[11px] text-slate-400 mt-1 font-mono">NYSE: ${nyseCount} • NASDAQ: ${nasdaqCount}</div>
+          </div>
+
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Kryesuesi i Ditës (24h)</span>
+              <span class="text-emerald-400 font-mono font-semibold">${formatPercent(topGainer.chg)}</span>
+            </div>
+            <div class="text-xl font-bold text-white mt-2 flex items-center gap-2">
+              <span class="font-mono text-blue-400">${topGainer.sym}</span>
+              <span class="text-sm font-normal text-slate-300 truncate">${topGainer.name}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1 font-mono">Çmimi: ${formatPrice(topGainer.price)} • ${topGainer.cat}</div>
+          </div>
+
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Rekordi Historik nga Listimi (IPO)</span>
+              <span class="text-emerald-400 font-mono font-semibold">ALL-TIME</span>
+            </div>
+            <div class="text-xl font-bold text-white mt-2 flex items-center gap-2">
+              <span class="font-mono text-emerald-400">${topAllTime.sym}</span>
+              <span class="font-mono text-base text-emerald-300">${formatPercent(topAllTime.allTimeReturn)}</span>
+            </div>
+            <div class="text-[11px] text-slate-400 mt-1 font-mono">IPO ${topAllTime.ipoYear}: ${formatPrice(topAllTime.ipoPrice)} → ${formatPrice(topAllTime.price)}</div>
+          </div>
+
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Sektorët & Filtrimi Aktiv</span>
+              <span class="text-amber-400 font-mono">${filtered.length} / 500</span>
+            </div>
+            <div class="text-xl font-bold text-white mt-2">11 Sektorë GICS</div>
+            <div class="text-[11px] text-slate-400 mt-1">Kliko çdo rresht për historikun nga dita e listimit</div>
+          </div>
+        `;
+      } else if (state.activeTab === 'commodities') {
+        const topGainer = [...raw].sort((a, b) => b.chg - a.chg)[0];
+        const top5Y = [...raw].sort((a, b) => b.ret5y - a.ret5y)[0];
+        const avgYtd = (raw.reduce((a, b) => a + b.ytd, 0) / raw.length).toFixed(1);
+
+        container.innerHTML = `
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Lëndët e Para të Monitoruara</div>
+            <div class="text-2xl font-bold font-mono text-white mt-2">${raw.length} Kontrata</div>
+            <div class="text-[11px] text-slate-400 mt-1">COMEX • NYMEX • ICE • CBOT • LME</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex justify-between text-xs text-slate-400"><span>Rritja më e Lartë 24h</span><span class="text-emerald-400 font-mono">${formatPercent(topGainer.chg)}</span></div>
+            <div class="text-xl font-bold text-white mt-2">${topGainer.name}</div>
+            <div class="text-[11px] text-slate-400 mt-1 font-mono">${topGainer.sym} • ${formatPrice(topGainer.price)} ${topGainer.unit}</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex justify-between text-xs text-slate-400"><span>Performanca 5-Vjeçare</span><span class="text-emerald-400 font-mono">+${top5Y.ret5y}%</span></div>
+            <div class="text-xl font-bold text-white mt-2">${top5Y.name}</div>
+            <div class="text-[11px] text-slate-400 mt-1">Kategoria: ${top5Y.cat}</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Kthimi Mesatar YTD</div>
+            <div class="text-2xl font-bold font-mono text-amber-400 mt-2">+${avgYtd}%</div>
+            <div class="text-[11px] text-slate-400 mt-1">5 Nënkategori (Metale, Energji, Bujqësi)</div>
+          </div>
+        `;
+      } else if (state.activeTab === 'crypto') {
+        const totalMcapT = (raw.reduce((a, b) => a + b.mcap, 0) / 1000).toFixed(2);
+        const totalVol = raw.reduce((a, b) => a + b.vol24, 0).toFixed(1);
+        const topGainer = [...raw].sort((a, b) => b.chg - a.chg)[0];
+
+        container.innerHTML = `
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Kapitalizimi Total Kripto (Top 30)</div>
+            <div class="text-2xl font-bold font-mono text-white mt-2">$${totalMcapT} Trilion</div>
+            <div class="text-[11px] text-slate-400 mt-1 font-mono">BTC Dominance: 54.2%</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Volumi Tregtar 24h</div>
+            <div class="text-2xl font-bold font-mono text-purple-400 mt-2">$${totalVol} Miliard</div>
+            <div class="text-[11px] text-slate-400 mt-1">Likuiditet global Spot & Derivatives</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex justify-between text-xs text-slate-400"><span>Kryesuesi 24h</span><span class="text-emerald-400 font-mono">${formatPercent(topGainer.chg)}</span></div>
+            <div class="text-xl font-bold text-white mt-2">${topGainer.name} (${topGainer.sym})</div>
+            <div class="text-[11px] text-slate-400 mt-1 font-mono">Çmimi: ${formatPrice(topGainer.price)}</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Sektorët Web3</div>
+            <div class="text-xl font-bold text-white mt-2">7 Kategori Aktive</div>
+            <div class="text-[11px] text-slate-400 mt-1">Layer 1, AI & Compute, DeFi, Layer 2</div>
+          </div>
+        `;
+      } else {
+        const avgRev = (raw.reduce((a, b) => a + b.revGrowth, 0) / raw.length).toFixed(1);
+        const topGainer = [...raw].sort((a, b) => b.chg - a.chg)[0];
+        const topRev = [...raw].sort((a, b) => b.revGrowth - a.revGrowth)[0];
+
+        container.innerHTML = `
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Rritja Mesatare e të Ardhurave (YoY)</div>
+            <div class="text-2xl font-bold font-mono text-emerald-400 mt-2">+${avgRev}%</div>
+            <div class="text-[11px] text-slate-400 mt-1">32 Kompani Amerikane Inovative</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex justify-between text-xs text-slate-400"><span>Lideri i Ditës (24h)</span><span class="text-emerald-400 font-mono">${formatPercent(topGainer.chg)}</span></div>
+            <div class="text-xl font-bold text-white mt-2">${topGainer.sym} • ${topGainer.name}</div>
+            <div class="text-[11px] text-slate-400 mt-1 font-mono">${topGainer.cat}</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="flex justify-between text-xs text-slate-400"><span>Rritja më e Shpejtë YoY</span><span class="text-emerald-400 font-mono">+${topRev.revGrowth}%</span></div>
+            <div class="text-xl font-bold text-white mt-2">${topRev.sym} • ${topRev.name}</div>
+            <div class="text-[11px] text-slate-400 mt-1">Potenciali i vlerësuar: ${topRev.targetUpside}</div>
+          </div>
+          <div class="bg-[#0f1623] border border-slate-800/90 rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Temat Strategjike</div>
+            <div class="text-xl font-bold text-white mt-2">8 Sektorë të Ardhmes</div>
+            <div class="text-[11px] text-slate-400 mt-1">Space, Quantum, Nuclear, AI, Biotech</div>
+          </div>
+        `;
+      }
+    }
+
+    function renderCategoryPills() {
+      const container = document.getElementById('categoryPills');
+      const cats = TAB_META[state.activeTab].categories;
+      const raw = getRawDataForTab(state.activeTab);
+
+      container.innerHTML = cats.map(cat => {
+        const count = cat === 'ALL' ? raw.length : raw.filter(x => x.cat === cat).length;
+        const active = state.selectedCategory === cat;
+        const label = cat === 'ALL' ? 'Të gjitha' : cat;
+        return `
+          <button onclick="selectCategory('${cat}')" class="px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition-all flex items-center gap-1.5 ${
+            active
+              ? 'bg-blue-600 text-white shadow-sm shadow-blue-900/40'
+              : 'bg-[#090d16] text-slate-400 hover:text-slate-200 border border-slate-800'
+          }">
+            <span>${label}</span>
+            <span class="text-[10px] font-mono opacity-80">(${count})</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function getSortIndicator(field) {
+      if (state.sortField !== field) return '<span class="text-slate-600 ml-1">⇅</span>';
+      return state.sortDir === 'asc'
+        ? '<span class="text-blue-400 ml-1">↑</span>'
+        : '<span class="text-blue-400 ml-1">↓</span>';
+    }
+
+    function renderTable() {
+      const filtered = getFilteredData();
+      renderKPIs(filtered);
+
+      const thead = document.getElementById('tableHead');
+      const tbody = document.getElementById('tableBody');
+      const emptyState = document.getElementById('emptyState');
+      const paginationBar = document.getElementById('paginationBar');
+      const resultCounter = document.getElementById('resultCounter');
+
+      resultCounter.textContent = `Duke shfaqur ${filtered.length} asete`;
+
+      // Headers per tab
+      if (state.activeTab === 'sp500') {
+        thead.innerHTML = `
+          <tr>
+            <th onclick="sortBy('rank')" class="py-3.5 px-3 cursor-pointer hover:text-white sticky-col-1 bg-[#131c2e] w-14 text-center"># ${getSortIndicator('rank')}</th>
+            <th onclick="sortBy('sym')" class="py-3.5 px-3 cursor-pointer hover:text-white sticky-col-2 bg-[#131c2e]">Kompania / Simboli ${getSortIndicator('sym')}</th>
+            <th onclick="sortBy('ex')" class="py-3.5 px-3 cursor-pointer hover:text-white">Bursa ${getSortIndicator('ex')}</th>
+            <th onclick="sortBy('cat')" class="py-3.5 px-3 cursor-pointer hover:text-white">Kategoria / Sektori ${getSortIndicator('cat')}</th>
+            <th onclick="sortBy('price')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Çmimi ${getSortIndicator('price')}</th>
+            <th onclick="sortBy('chg')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">24h % ${getSortIndicator('chg')}</th>
+            <th onclick="sortBy('mcap')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Market Cap ${getSortIndicator('mcap')}</th>
+            <th onclick="sortBy('ipoYear')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Listimi (IPO) ${getSortIndicator('ipoYear')}</th>
+            <th onclick="sortBy('allTimeReturn')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Rritja nga Listimi ${getSortIndicator('allTimeReturn')}</th>
+            <th onclick="sortBy('cagr')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">CAGR / Vit ${getSortIndicator('cagr')}</th>
+            <th class="py-3.5 px-3 text-center">Trendi</th>
+          </tr>
+        `;
+      } else if (state.activeTab === 'commodities') {
+        thead.innerHTML = `
+          <tr>
+            <th onclick="sortBy('rank')" class="py-3.5 px-3 cursor-pointer hover:text-white w-14 text-center"># ${getSortIndicator('rank')}</th>
+            <th onclick="sortBy('name')" class="py-3.5 px-3 cursor-pointer hover:text-white">Lënda e Parë / Simboli ${getSortIndicator('name')}</th>
+            <th onclick="sortBy('ex')" class="py-3.5 px-3 cursor-pointer hover:text-white">Bursa ${getSortIndicator('ex')}</th>
+            <th onclick="sortBy('cat')" class="py-3.5 px-3 cursor-pointer hover:text-white">Kategoria ${getSortIndicator('cat')}</th>
+            <th onclick="sortBy('price')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Çmimi & Njësia ${getSortIndicator('price')}</th>
+            <th onclick="sortBy('chg')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">24h % ${getSortIndicator('chg')}</th>
+            <th onclick="sortBy('ytd')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">YTD % ${getSortIndicator('ytd')}</th>
+            <th onclick="sortBy('ret5y')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Kthimi 5-Vjeçar ${getSortIndicator('ret5y')}</th>
+            <th onclick="sortBy('vol')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Volatiliteti</th>
+            <th class="py-3.5 px-3 text-center">Trendi</th>
+          </tr>
+        `;
+      } else if (state.activeTab === 'crypto') {
+        thead.innerHTML = `
+          <tr>
+            <th onclick="sortBy('rank')" class="py-3.5 px-3 cursor-pointer hover:text-white w-14 text-center"># ${getSortIndicator('rank')}</th>
+            <th onclick="sortBy('name')" class="py-3.5 px-3 cursor-pointer hover:text-white">Kriptomonedha ${getSortIndicator('name')}</th>
+            <th onclick="sortBy('cat')" class="py-3.5 px-3 cursor-pointer hover:text-white">Kategoria Web3 ${getSortIndicator('cat')}</th>
+            <th onclick="sortBy('price')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Çmimi ($) ${getSortIndicator('price')}</th>
+            <th onclick="sortBy('chg')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">24h % ${getSortIndicator('chg')}</th>
+            <th onclick="sortBy('mcap')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Market Cap ${getSortIndicator('mcap')}</th>
+            <th onclick="sortBy('launchYear')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Lancimi ${getSortIndicator('launchYear')}</th>
+            <th onclick="sortBy('allTimeReturn')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Rritja nga Lancimi ${getSortIndicator('allTimeReturn')}</th>
+            <th onclick="sortBy('vol24')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Volumi 24h ${getSortIndicator('vol24')}</th>
+            <th class="py-3.5 px-3 text-center">Trendi</th>
+          </tr>
+        `;
+      } else {
+        thead.innerHTML = `
+          <tr>
+            <th onclick="sortBy('rank')" class="py-3.5 px-3 cursor-pointer hover:text-white w-14 text-center"># ${getSortIndicator('rank')}</th>
+            <th onclick="sortBy('sym')" class="py-3.5 px-3 cursor-pointer hover:text-white">Kompania / Simboli ${getSortIndicator('sym')}</th>
+            <th onclick="sortBy('ex')" class="py-3.5 px-3 cursor-pointer hover:text-white">Bursa ${getSortIndicator('ex')}</th>
+            <th onclick="sortBy('cat')" class="py-3.5 px-3 cursor-pointer hover:text-white">Sektori / Tema ${getSortIndicator('cat')}</th>
+            <th onclick="sortBy('price')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Çmimi ${getSortIndicator('price')}</th>
+            <th onclick="sortBy('chg')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">24h % ${getSortIndicator('chg')}</th>
+            <th onclick="sortBy('mcap')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Market Cap ${getSortIndicator('mcap')}</th>
+            <th onclick="sortBy('revGrowth')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Rritja të Ardhurave ${getSortIndicator('revGrowth')}</th>
+            <th onclick="sortBy('allTimeReturn')" class="py-3.5 px-3 cursor-pointer hover:text-white text-right">Nga Listimi (IPO) ${getSortIndicator('allTimeReturn')}</th>
+            <th class="py-3.5 px-3 text-right">Potenciali</th>
+          </tr>
+        `;
+      }
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        paginationBar.classList.add('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      paginationBar.classList.remove('hidden');
+
+      // Pagination slice
+      const totalItems = filtered.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+      if (state.currentPage > totalPages) state.currentPage = totalPages;
+      const startIdx = (state.currentPage - 1) * state.pageSize;
+      const endIdx = Math.min(startIdx + state.pageSize, totalItems);
+      const pageItems = filtered.slice(startIdx, endIdx);
+
+      // Render Rows
+      tbody.innerHTML = pageItems.map(item => {
+        const isStarred = state.watchlist.includes(item.sym);
+        const chgPositive = item.chg >= 0;
+        const chgBadge = chgPositive
+          ? `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-emerald-500/15 text-emerald-400">${formatPercent(item.chg)}</span>`
+          : `<span class="inline-flex items-center px-2 py-0.5 rounded-md text-xs font-mono font-semibold bg-rose-500/15 text-rose-400">${formatPercent(item.chg)}</span>`;
+
+        const starBtn = `
+          <button onclick="event.stopPropagation(); toggleWatchlist('${item.sym}')" class="mr-2 text-sm transition-transform hover:scale-125 ${isStarred ? 'text-amber-400' : 'text-slate-600 hover:text-slate-300'}" title="Shto/Hiq nga të preferuarat">
+            ★
+          </button>
+        `;
+
+        if (state.activeTab === 'sp500') {
+          const allTimePos = item.allTimeReturn >= 0;
+          return `
+            <tr onclick="openAssetModal('${item.sym}')" class="hover:bg-[#1a253b]/80 cursor-pointer transition-colors group">
+              <td class="py-3 px-3 text-center font-mono text-xs text-slate-400 sticky-col-1 bg-[#0f1623] group-hover:bg-[#1a253b]">
+                <div class="flex items-center justify-center">
+                  ${starBtn}
+                  <span>${item.rank}</span>
+                </div>
+              </td>
+              <td class="py-3 px-3 sticky-col-2 bg-[#0f1623] group-hover:bg-[#1a253b]">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-slate-800/90 border border-slate-700/80 flex items-center justify-center font-mono font-bold text-xs text-blue-300 shrink-0">
+                    ${item.sym.slice(0, 4)}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-slate-100 font-mono text-xs sm:text-sm group-hover:text-blue-400 transition-colors">${item.sym}</div>
+                    <div class="text-xs text-slate-400 truncate max-w-[160px] sm:max-w-[220px]">${item.name}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono border ${item.ex === 'NYSE' ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30' : 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'}">${item.ex}</span>
+              </td>
+              <td class="py-3 px-3">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-medium border whitespace-nowrap ${getCategoryBadgeClass(item.cat)}">${item.cat}</span>
+              </td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-slate-100 tabular-nums">${formatPrice(item.price)}</td>
+              <td class="py-3 px-3 text-right tabular-nums">${chgBadge}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${formatMcap(item.mcap)}</td>
+              <td class="py-3 px-3 text-right font-mono text-xs">
+                <div class="text-slate-200 font-semibold">${item.ipoYear}</div>
+                <div class="text-[10px] text-slate-500">IPO: ${formatPrice(item.ipoPrice)}</div>
+              </td>
+              <td class="py-3 px-3 text-right font-mono font-bold tabular-nums ${allTimePos ? 'text-emerald-400' : 'text-rose-400'}">
+                ${formatPercent(item.allTimeReturn)}
+              </td>
+              <td class="py-3 px-3 text-right font-mono text-xs text-slate-300 tabular-nums">
+                +${item.cagr.toFixed(1)}%
+              </td>
+              <td class="py-3 px-3 flex justify-center">
+                ${generateMiniSparkline(item.sym, chgPositive)}
+              </td>
+            </tr>
+          `;
+        } else if (state.activeTab === 'commodities') {
+          const ret5Pos = item.ret5y >= 0;
+          return `
+            <tr onclick="openAssetModal('${item.sym}')" class="hover:bg-[#1a253b]/80 cursor-pointer transition-colors group">
+              <td class="py-3 px-3 text-center font-mono text-xs text-slate-400">
+                <div class="flex items-center justify-center">${starBtn}<span>${item.rank}</span></div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/30 flex items-center justify-center font-mono font-bold text-xs text-amber-300 shrink-0">
+                    ${item.sym.slice(0, 3)}
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-100 group-hover:text-amber-300 transition-colors">${item.name}</div>
+                    <div class="text-xs font-mono text-slate-400">${item.sym}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3"><span class="px-2 py-0.5 rounded text-[11px] font-mono bg-slate-800 text-slate-300 border border-slate-700">${item.ex}</span></td>
+              <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-medium border whitespace-nowrap ${getCategoryBadgeClass(item.cat)}">${item.cat}</span></td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-slate-100 tabular-nums">
+                ${formatPrice(item.price)} <span class="text-[11px] text-slate-400 font-normal">${item.unit}</span>
+              </td>
+              <td class="py-3 px-3 text-right tabular-nums">${chgBadge}</td>
+              <td class="py-3 px-3 text-right font-mono text-xs font-semibold ${item.ytd >= 0 ? 'text-emerald-400' : 'text-rose-400'}">${formatPercent(item.ytd)}</td>
+              <td class="py-3 px-3 text-right font-mono font-bold ${ret5Pos ? 'text-emerald-400' : 'text-rose-400'}">${formatPercent(item.ret5y)}</td>
+              <td class="py-3 px-3 text-right font-mono text-xs text-slate-300">${item.vol}</td>
+              <td class="py-3 px-3 flex justify-center">${generateMiniSparkline(item.sym, chgPositive)}</td>
+            </tr>
+          `;
+        } else if (state.activeTab === 'crypto') {
+          return `
+            <tr onclick="openAssetModal('${item.sym}')" class="hover:bg-[#1a253b]/80 cursor-pointer transition-colors group">
+              <td class="py-3 px-3 text-center font-mono text-xs text-slate-400">
+                <div class="flex items-center justify-center">${starBtn}<span>${item.rank}</span></div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center font-mono font-bold text-xs text-purple-300 shrink-0">
+                    ${item.sym.slice(0, 4)}
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-100 group-hover:text-purple-300 transition-colors">${item.name}</div>
+                    <div class="text-xs font-mono text-slate-400">${item.sym}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-medium border whitespace-nowrap ${getCategoryBadgeClass(item.cat)}">${item.cat}</span></td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-slate-100 tabular-nums">${formatPrice(item.price)}</td>
+              <td class="py-3 px-3 text-right tabular-nums">${chgBadge}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${formatMcap(item.mcap)}</td>
+              <td class="py-3 px-3 text-right font-mono text-xs text-slate-300">${item.launchYear}</td>
+              <td class="py-3 px-3 text-right font-mono font-bold text-emerald-400 tabular-nums">${formatPercent(item.allTimeReturn)}</td>
+              <td class="py-3 px-3 text-right font-mono text-xs text-slate-300">$${item.vol24.toFixed(2)}B</td>
+              <td class="py-3 px-3 flex justify-center">${generateMiniSparkline(item.sym, chgPositive)}</td>
+            </tr>
+          `;
+        } else {
+          const allTimePos = item.allTimeReturn >= 0;
+          return `
+            <tr onclick="openAssetModal('${item.sym}')" class="hover:bg-[#1a253b]/80 cursor-pointer transition-colors group">
+              <td class="py-3 px-3 text-center font-mono text-xs text-slate-400">
+                <div class="flex items-center justify-center">${starBtn}<span>${item.rank}</span></div>
+              </td>
+              <td class="py-3 px-3">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center font-mono font-bold text-xs text-emerald-300 shrink-0">
+                    ${item.sym}
+                  </div>
+                  <div>
+                    <div class="font-bold text-slate-100 font-mono text-xs sm:text-sm group-hover:text-emerald-300 transition-colors">${item.sym}</div>
+                    <div class="text-xs text-slate-400 truncate max-w-[180px]">${item.name}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-3 px-3">
+                <span class="px-2 py-0.5 rounded text-[11px] font-mono border ${item.ex === 'NYSE' ? 'bg-indigo-500/10 text-indigo-300 border-indigo-500/30' : 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'}">${item.ex}</span>
+              </td>
+              <td class="py-3 px-3"><span class="px-2.5 py-1 rounded-full text-[11px] font-medium border whitespace-nowrap ${getCategoryBadgeClass(item.cat)}">${item.cat}</span></td>
+              <td class="py-3 px-3 text-right font-mono font-semibold text-slate-100 tabular-nums">${formatPrice(item.price)}</td>
+              <td class="py-3 px-3 text-right tabular-nums">${chgBadge}</td>
+              <td class="py-3 px-3 text-right font-mono text-slate-200 tabular-nums">${formatMcap(item.mcap)}</td>
+              <td class="py-3 px-3 text-right font-mono font-bold text-emerald-400">+${item.revGrowth.toFixed(1)}% YoY</td>
+              <td class="py-3 px-3 text-right font-mono font-semibold ${allTimePos ? 'text-emerald-400' : 'text-rose-400'}">
+                ${formatPercent(item.allTimeReturn)}
+                <div class="text-[10px] text-slate-500 font-normal">IPO ${item.ipoYear}</div>
+              </td>
+              <td class="py-3 px-3 text-right">
+                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 font-mono text-xs font-bold">${item.targetUpside}</span>
+              </td>
+            </tr>
+          `;
+        }
+      }).join('');
+
+      // Update Pagination UI
+      document.getElementById('paginationInfo').textContent = `${startIdx + 1} - ${endIdx} nga ${totalItems}`;
+      renderPaginationButtons(totalPages);
+    }
+
+    function renderPaginationButtons(totalPages) {
+      const container = document.getElementById('paginationButtons');
+      if (totalPages <= 1) {
+        container.innerHTML = '';
+        return;
+      }
+
+      let html = `
+        <button onclick="goToPage(${state.currentPage - 1})" ${state.currentPage === 1 ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-[#090d16] border border-slate-700 disabled:opacity-40 hover:border-slate-500 text-slate-200">
+          ← Para
+        </button>
+      `;
+
+      const maxBtns = 5;
+      let start = Math.max(1, state.currentPage - 2);
+      let end = Math.min(totalPages, start + maxBtns - 1);
+      if (end - start < maxBtns - 1) start = Math.max(1, end - maxBtns + 1);
+
+      for (let p = start; p <= end; p++) {
+        html += `
+          <button onclick="goToPage(${p})" class="w-8 h-8 rounded-lg font-mono text-xs transition-all ${
+            p === state.currentPage
+              ? 'bg-blue-600 text-white font-bold'
+              : 'bg-[#090d16] border border-slate-700 text-slate-300 hover:border-slate-500'
+          }">${p}</button>
+        `;
+      }
+
+      html += `
+        <button onclick="goToPage(${state.currentPage + 1})" ${state.currentPage === totalPages ? 'disabled' : ''} class="px-2.5 py-1.5 rounded-lg bg-[#090d16] border border-slate-700 disabled:opacity-40 hover:border-slate-500 text-slate-200">
+          Pas →
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    // =========================================================================
+    // 9. INTERACTIVE CONTROLS (TABS, FILTERS, SORT, WATCHLIST, CSV)
+    // =========================================================================
+    function switchTab(tab) {
+      state.activeTab = tab;
+      state.selectedCategory = 'ALL';
+      state.selectedExchange = 'ALL';
+      state.currentPage = 1;
+      state.sortField = 'rank';
+      state.sortDir = 'asc';
+
+      // Update Tab styles
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.className = 'tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/60';
+      });
+      const activeBtn = document.getElementById(`tab-${tab}`);
+      activeBtn.className = 'tab-btn flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all whitespace-nowrap bg-blue-600 text-white shadow-md shadow-blue-900/30';
+
+      // Show/Hide Exchange dropdown
+      const exDropdown = document.getElementById('exchangeFilter');
+      exDropdown.value = 'ALL';
+      if (TAB_META[tab].hasExchange) {
+        exDropdown.classList.remove('hidden');
+      } else {
+        exDropdown.classList.add('hidden');
+      }
+
+      renderCategoryPills();
+      renderTable();
+    }
+
+    function selectCategory(cat) {
+      state.selectedCategory = cat;
+      state.currentPage = 1;
+      renderCategoryPills();
+      renderTable();
+    }
+
+    function handleExchangeFilter(val) {
+      state.selectedExchange = val;
+      state.currentPage = 1;
+      renderTable();
+    }
+
+    function handleSearch(val) {
+      state.searchQuery = val;
+      state.currentPage = 1;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', val.trim() === '');
+      renderTable();
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      handleSearch('');
+    }
+
+    function resetAllFilters() {
+      state.selectedCategory = 'ALL';
+      state.selectedExchange = 'ALL';
+      state.watchlistOnly = false;
+      document.getElementById('exchangeFilter').value = 'ALL';
+      updateWatchlistUI();
+      clearSearch();
+      renderCategoryPills();
+      renderTable();
+    }
+
+    function sortBy(field) {
+      if (state.sortField === field) {
+        state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+      } else {
+        state.sortField = field;
+        state.sortDir = (field === 'sym' || field === 'name' || field === 'cat' || field === 'ex' || field === 'rank') ? 'asc' : 'desc';
+      }
+      renderTable();
+    }
+
+    function changePageSize(val) {
+      state.pageSize = parseInt(val, 10);
+      state.currentPage = 1;
+      renderTable();
+    }
+
+    function goToPage(page) {
+      state.currentPage = page;
+      renderTable();
+    }
+
+    function toggleWatchlist(sym) {
+      const idx = state.watchlist.indexOf(sym);
+      if (idx === -1) {
+        state.watchlist.push(sym);
+        showToast(`${sym} u shtua në të preferuarat ★`);
+      } else {
+        state.watchlist.splice(idx, 1);
+        showToast(`${sym} u hoq nga të preferuarat`);
+      }
+      localStorage.setItem('apex_watchlist_v1', JSON.stringify(state.watchlist));
+      updateWatchlistUI();
+      renderTable();
+      if (state.modalAsset && state.modalAsset.sym === sym) {
+        updateModalStarButton(sym);
+      }
+    }
+
+    function toggleWatchlistOnly() {
+      state.watchlistOnly = !state.watchlistOnly;
+      state.currentPage = 1;
+      updateWatchlistUI();
+      renderTable();
+    }
+
+    function updateWatchlistUI() {
+      const count = state.watchlist.length;
+      document.getElementById('watchlistBadge').textContent = count;
+      document.getElementById('mobileWatchCount').textContent = count;
+      const btn = document.getElementById('watchlistToggleBtn');
+      const star = document.getElementById('watchlistStarIcon');
+
+      if (state.watchlistOnly) {
+        btn.classList.add('border-amber-500', 'bg-amber-500/10', 'text-amber-300');
+        star.classList.remove('text-slate-400');
+        star.classList.add('text-amber-400');
+      } else {
+        btn.classList.remove('border-amber-500', 'bg-amber-500/10', 'text-amber-300');
+        star.classList.add('text-slate-400');
+        star.classList.remove('text-amber-400');
+      }
+    }
+
+    function exportCurrentCSV() {
+      const data = getFilteredData();
+      if (!data.length) return;
+
+      let headers = [];
+      let rows = [];
+
+      if (state.activeTab === 'sp500') {
+        headers = ['Rank', 'Symbol', 'Company', 'Exchange', 'Category', 'Price_USD', 'Change_24h_Pct', 'MarketCap_B', 'IPO_Year', 'IPO_Price_USD', 'AllTime_Return_Pct', 'CAGR_Pct'];
+        rows = data.map(d => [d.rank, d.sym, `"${d.name}"`, d.ex, `"${d.cat}"`, d.price, d.chg, d.mcap, d.ipoYear, d.ipoPrice, d.allTimeReturn.toFixed(2), d.cagr.toFixed(2)]);
+      } else if (state.activeTab === 'commodities') {
+        headers = ['Rank', 'Symbol', 'Commodity', 'Exchange', 'Category', 'Price_USD', 'Unit', 'Change_24h_Pct', 'YTD_Pct', 'Return_5Y_Pct'];
+        rows = data.map(d => [d.rank, d.sym, `"${d.name}"`, d.ex, `"${d.cat}"`, d.price, d.unit, d.chg, d.ytd, d.ret5y]);
+      } else if (state.activeTab === 'crypto') {
+        headers = ['Rank', 'Symbol', 'Name', 'Category', 'Price_USD', 'Change_24h_Pct', 'MarketCap_B', 'Launch_Year', 'AllTime_Return_Pct'];
+        rows = data.map(d => [d.rank, d.sym, `"${d.name}"`, `"${d.cat}"`, d.price, d.chg, d.mcap, d.launchYear, d.allTimeReturn.toFixed(2)]);
+      } else {
+        headers = ['Rank', 'Symbol', 'Company', 'Exchange', 'Sector', 'Price_USD', 'Change_24h_Pct', 'MarketCap_B', 'Rev_Growth_YoY_Pct', 'IPO_Return_Pct', 'Target_Upside'];
+        rows = data.map(d => [d.rank, d.sym, `"${d.name}"`, d.ex, `"${d.cat}"`, d.price, d.chg, d.mcap, d.revGrowth, d.allTimeReturn.toFixed(2), d.targetUpside]);
+      }
+
+      const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `apex_${state.activeTab}_tregu.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`U eksportuan ${data.length} rreshta në CSV`);
+    }
+
+    // =========================================================================
+    // 10. ASSET DETAIL MODAL & HISTORICAL SVG CHART
+    // =========================================================================
+    function openAssetModal(sym) {
+      const data = getFilteredData();
+      const asset = data.find(x => x.sym === sym) || getRawDataForTab(state.activeTab).find(x => x.sym === sym);
+      if (!asset) return;
+      state.modalAsset = asset;
+
+      document.getElementById('modalBadge').textContent = asset.sym.slice(0, 4);
+      document.getElementById('modalTitle').textContent = asset.name;
+      document.getElementById('modalExchange').textContent = asset.ex ? `${asset.ex}: ${asset.sym}` : asset.sym;
+      const catEl = document.getElementById('modalCategory');
+      catEl.textContent = asset.cat;
+      catEl.className = `px-2.5 py-0.5 text-[11px] font-medium rounded-full border ${getCategoryBadgeClass(asset.cat)}`;
+
+      document.getElementById('modalPrice').textContent = formatPrice(asset.price);
+      const chgEl = document.getElementById('modalChange24h');
+      chgEl.textContent = formatPercent(asset.chg);
+      chgEl.className = asset.chg >= 0
+        ? 'text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-emerald-500/15 text-emerald-400'
+        : 'text-xs font-mono font-semibold px-2 py-0.5 rounded-md bg-rose-500/15 text-rose-400';
+
+      const metricsGrid = document.getElementById('modalMetricsGrid');
+
+      if (state.activeTab === 'sp500') {
+        document.getElementById('modalSubtitle').textContent = `Listuar në ${asset.ex} që nga ${asset.ipoDate} • Komponent i S&P 500 (#${asset.rank})`;
+        document.getElementById('modalIpoLabel').textContent = 'Çmimi në Ditën e Listimit (IPO)';
+        document.getElementById('modalIpoPrice').textContent = formatPrice(asset.ipoPrice);
+        document.getElementById('modalIpoDate').textContent = `(${asset.ipoYear})`;
+        document.getElementById('modalAllTimeLabel').textContent = 'Rritja Totale nga Listimi';
+        document.getElementById('modalAllTimeReturn').textContent = formatPercent(asset.allTimeReturn);
+        document.getElementById('modalCagr').textContent = `+${asset.cagr.toFixed(1)}% / vit`;
+
+        metricsGrid.innerHTML = `
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Market Cap</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${formatMcap(asset.mcap)}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">P/E Ratio</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${asset.pe}x</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Vite në Bursë</div>
+            <div class="text-sm font-bold font-mono text-blue-400 mt-0.5">${2026 - asset.ipoYear} vite</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Renditja S&P 500</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">#${asset.rank}</div>
+          </div>
+        `;
+        renderHistoricalChart(asset.sym, asset.ipoYear, 2026, asset.ipoPrice, asset.price);
+      } else if (state.activeTab === 'commodities') {
+        document.getElementById('modalSubtitle').textContent = `Kontratë Futures në ${asset.ex} • Njësia: ${asset.unit}`;
+        document.getElementById('modalIpoLabel').textContent = 'Performanca YTD';
+        document.getElementById('modalIpoPrice').textContent = formatPercent(asset.ytd);
+        document.getElementById('modalIpoDate').textContent = '(Këtë vit)';
+        document.getElementById('modalAllTimeLabel').textContent = 'Kthimi 5-Vjeçar';
+        document.getElementById('modalAllTimeReturn').textContent = formatPercent(asset.ret5y);
+        document.getElementById('modalCagr').textContent = `Vol: ${asset.vol}`;
+
+        metricsGrid.innerHTML = `
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Bursa Kryesore</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${asset.ex}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Njësia e Kuotimit</div>
+            <div class="text-sm font-bold font-mono text-amber-400 mt-0.5">${asset.unit}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Volatiliteti Vjetor</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${asset.vol}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Kategoria</div>
+            <div class="text-sm font-bold text-white mt-0.5">${asset.cat}</div>
+          </div>
+        `;
+        renderHistoricalChart(asset.sym, 2021, 2026, asset.price / (1 + asset.ret5y / 100), asset.price);
+      } else if (state.activeTab === 'crypto') {
+        const ret = ((asset.price - asset.launchPrice) / asset.launchPrice) * 100;
+        document.getElementById('modalSubtitle').textContent = `Lancuar në vitin ${asset.launchYear} • Sektori: ${asset.cat}`;
+        document.getElementById('modalIpoLabel').textContent = 'Çmimi në Lancim';
+        document.getElementById('modalIpoPrice').textContent = formatPrice(asset.launchPrice);
+        document.getElementById('modalIpoDate').textContent = `(${asset.launchYear})`;
+        document.getElementById('modalAllTimeLabel').textContent = 'Rritja që nga Lancimi';
+        document.getElementById('modalAllTimeReturn').textContent = formatPercent(ret);
+        document.getElementById('modalCagr').textContent = `Dom: ${asset.dom}`;
+
+        metricsGrid.innerHTML = `
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Market Cap</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${formatMcap(asset.mcap)}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Volumi 24h</div>
+            <div class="text-sm font-bold font-mono text-purple-400 mt-0.5">$${asset.vol24}B</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Dominanca e Tregut</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${asset.dom}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Renditja Kripto</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">#${asset.rank}</div>
+          </div>
+        `;
+        renderHistoricalChart(asset.sym, asset.launchYear, 2026, asset.launchPrice, asset.price);
+      } else {
+        const ret = ((asset.price - asset.ipoPrice) / asset.ipoPrice) * 100;
+        document.getElementById('modalSubtitle').textContent = `Listuar në ${asset.ex} (${asset.ipoDate}) • Tema: ${asset.cat}`;
+        document.getElementById('modalIpoLabel').textContent = 'Çmimi në Listim (IPO)';
+        document.getElementById('modalIpoPrice').textContent = formatPrice(asset.ipoPrice);
+        document.getElementById('modalIpoDate').textContent = `(${asset.ipoYear})`;
+        document.getElementById('modalAllTimeLabel').textContent = 'Rritja që nga Listimi';
+        document.getElementById('modalAllTimeReturn').textContent = formatPercent(ret);
+        document.getElementById('modalCagr').textContent = `Target: ${asset.targetUpside}`;
+
+        metricsGrid.innerHTML = `
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Market Cap</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${formatMcap(asset.mcap)}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Rritja të Ardhurave</div>
+            <div class="text-sm font-bold font-mono text-emerald-400 mt-0.5">+${asset.revGrowth}% YoY</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Potenciali i Vlerësuar</div>
+            <div class="text-sm font-bold font-mono text-emerald-300 mt-0.5">${asset.targetUpside}</div>
+          </div>
+          <div class="bg-[#090d16] border border-slate-800 rounded-xl p-3">
+            <div class="text-[11px] text-slate-400">Bursa</div>
+            <div class="text-sm font-bold font-mono text-white mt-0.5">${asset.ex}</div>
+          </div>
+        `;
+        renderHistoricalChart(asset.sym, asset.ipoYear, 2026, asset.ipoPrice, asset.price);
+      }
+
+      document.getElementById('modalDescription').textContent = asset.desc;
+      updateModalStarButton(asset.sym);
+      document.getElementById('detailModal').classList.remove('hidden');
+    }
+
+    function renderHistoricalChart(seedStr, startYear, endYear, startPrice, endPrice) {
+      const container = document.getElementById('modalChartContainer');
+      const steps = 28;
+      let h = 0;
+      for (let i = 0; i < seedStr.length; i++) h = (h * 37 + seedStr.charCodeAt(i)) % 1000;
+
+      const points = [];
+      for (let i = 0; i <= steps; i++) {
+        const t = i / steps;
+        // Exponential + organic market cycle curve from startPrice to endPrice
+        const base = startPrice * Math.pow(Math.max(0.01, endPrice / Math.max(0.0001, startPrice)), Math.pow(t, 1.15));
+        const wave = Math.sin(t * Math.PI * 4 + (h % 6)) * 0.14 * base * (1 - t * 0.6);
+        const val = i === 0 ? startPrice : (i === steps ? endPrice : Math.max(startPrice * 0.5, base + wave));
+        points.push(val);
+      }
+
+      const minVal = Math.min(...points);
+      const maxVal = Math.max(...points);
+      const range = Math.max(0.0001, maxVal - minVal);
+
+      const width = 640;
+      const height = 160;
+      const padX = 12;
+      const padY = 16;
+
+      const coords = points.map((v, idx) => {
+        const x = padX + (idx / steps) * (width - padX * 2);
+        const y = height - padY - ((v - minVal) / range) * (height - padY * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      const isUp = endPrice >= startPrice;
+      const strokeColor = isUp ? '#10b981' : '#ef4444';
+      const fillId = isUp ? 'gradUp' : 'gradDown';
+
+      const areaPath = `M ${coords[0]} L ${coords.join(' L ')} L ${width - padX},${height - padY} L ${padX},${height - padY} Z`;
+
+      container.innerHTML = `
+        <svg class="w-full h-full" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="gradUp" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+            </linearGradient>
+            <linearGradient id="gradDown" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ef4444" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#ef4444" stop-opacity="0.0" />
+            </linearGradient>
+          </defs>
+          <line x1="${padX}" y1="${height - padY}" x2="${width - padX}" y2="${height - padY}" stroke="#1e293b" stroke-width="1" />
+          <path d="${areaPath}" fill="url(#${fillId})" />
+          <polyline fill="none" stroke="${strokeColor}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${coords.join(' ')}" />
+        </svg>
+        <div class="flex justify-between text-[10px] font-mono text-slate-500 mt-1 px-1">
+          <span>${startYear} (${formatPrice(startPrice)})</span>
+          <span>Sot: ${endYear} (${formatPrice(endPrice)})</span>
+        </div>
+      `;
+    }
+
+    function updateModalStarButton(sym) {
+      const btn = document.getElementById('modalStarBtn');
+      const starred = state.watchlist.includes(sym);
+      btn.className = starred
+        ? 'p-2.5 rounded-xl bg-amber-500/20 border border-amber-500/50 text-amber-400 transition-all'
+        : 'p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-slate-300 transition-all';
+    }
+
+    function toggleModalWatchlist() {
+      if (state.modalAsset) {
+        toggleWatchlist(state.modalAsset.sym);
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('detailModal').classList.add('hidden');
+      state.modalAsset = null;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastMessage').textContent = msg;
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 2400);
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // Initialize Application
+    window.onload = function () {
+      updateWatchlistUI();
+      renderCategoryPills();
+      renderTable();
+    };
+  </script>
+</body>
+</html>
