@@ -20,6 +20,8 @@
       --red-soft: rgba(239, 68, 68, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
+      --purple: #a855f7;
+      --purple-soft: rgba(168, 85, 247, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,7 +36,7 @@
     .container {
       max-width: 1480px;
       margin: 0 auto;
-      padding: 20px 24px 48px;
+      padding: 20px 24px 56px;
     }
 
     header {
@@ -55,6 +57,7 @@
       display: flex;
       align-items: center;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .brand h1 span.badge {
@@ -128,7 +131,6 @@
 
     button.primary:hover { opacity: 0.92; }
 
-    /* Main Tabs */
     .main-tabs {
       display: flex;
       gap: 8px;
@@ -163,7 +165,6 @@
       color: var(--text);
     }
 
-    /* Crypto Sub-bar */
     .sub-bar {
       display: none;
       background: var(--panel);
@@ -206,7 +207,12 @@
       color: #f0b90b;
     }
 
-    /* Controls */
+    .sub-btn.etf-sub.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #d8b4fe;
+    }
+
     .controls {
       display: grid;
       grid-template-columns: 1fr auto auto auto;
@@ -232,7 +238,6 @@
       border-color: var(--accent);
     }
 
-    /* KPI Strip */
     .kpi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -270,7 +275,6 @@
       margin-top: 2px;
     }
 
-    /* Table */
     .table-wrap {
       background: var(--panel);
       border: 1px solid var(--border);
@@ -330,6 +334,7 @@
     .pos { color: var(--green); font-weight: 600; }
     .neg { color: var(--red); font-weight: 600; }
     .amber { color: var(--amber); font-weight: 600; }
+    .purple { color: #c084fc; font-weight: 600; }
 
     .vol-bar-wrap {
       display: flex;
@@ -348,6 +353,125 @@
     .vol-fill {
       height: 100%;
       background: linear-gradient(90deg, #f0b90b, #10b981);
+    }
+
+    /* ETF Analytics Section */
+    #etfSection { display: none; }
+    #etfSection.visible { display: block; }
+
+    .coin-chip-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .coin-chip {
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .coin-chip.active {
+      background: var(--purple-soft);
+      border-color: var(--purple);
+      color: #fff;
+    }
+
+    .etf-charts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .etf-charts-grid { grid-template-columns: 1fr; }
+    }
+
+    .chart-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .chart-card h3 {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .chart-card p.chart-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .ai-agent-box {
+      background: linear-gradient(135deg, rgba(168,85,247,0.10), rgba(59,130,246,0.08));
+      border: 1px solid rgba(168,85,247,0.35);
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .ai-agent-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ai-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--purple-soft);
+      color: #e9d5ff;
+      border: 1px solid rgba(168,85,247,0.45);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .ai-points {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 900px) {
+      .ai-points { grid-template-columns: 1fr; }
+    }
+
+    .ai-point {
+      background: rgba(11, 14, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .ai-point strong {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
     }
 
     /* Modal */
@@ -403,8 +527,8 @@
 <div class="container">
   <header>
     <div class="brand">
-      <h1>TopGMarkets <span class="badge">TERMINAL v2.0 • BINANCE LIVE</span></h1>
-      <p>S&P 500 (500 Kompani + IPO Stats) • Commodities • Top 100 Crypto & Binance Live Volume/Momentum • High-Growth US</p>
+      <h1>TopGMarkets <span class="badge">TERMINAL v3.0 • ETF ANALYTICS & AI AGENT</span></h1>
+      <p>S&P 500 (500 Kompani + IPO Stats) • Commodities • Top 100 Crypto, Binance Live & Crypto ETFs</p>
     </div>
     <div class="header-actions">
       <div class="status-pill" id="binanceStatus">
@@ -418,65 +542,120 @@
 
   <div class="main-tabs">
     <button class="tab-btn active" data-tab="sp500" onclick="switchTab('sp500')">
-      S&P 500 <span class="tab-count" id="count-sp500">500</span>
+      S&P 500 <span class="tab-count">500</span>
     </button>
     <button class="tab-btn" data-tab="commodities" onclick="switchTab('commodities')">
-      Commodities <span class="tab-count" id="count-commodities">24</span>
+      Commodities <span class="tab-count">24</span>
     </button>
     <button class="tab-btn" data-tab="crypto" onclick="switchTab('crypto')">
-      Crypto Top 100 <span class="tab-count" id="count-crypto">100</span>
+      Crypto <span class="tab-count">100 + ETFs</span>
     </button>
     <button class="tab-btn" data-tab="growth" onclick="switchTab('growth')">
-      High-Growth US Picks <span class="tab-count" id="count-growth">32</span>
+      High-Growth US Picks <span class="tab-count">32</span>
     </button>
   </div>
 
-  <!-- Subkategori e dedikuar brenda Crypto -->
+  <!-- Subkategoritë brenda Crypto -->
   <div class="sub-bar" id="cryptoSubBar">
     <div class="sub-tabs">
       <button class="sub-btn active" data-sub="top100" onclick="switchCryptoSub('top100')">
-        📊 Top 100 Crypto (Kategoritë & Historiku)
+        📊 Top 100 Crypto
       </button>
       <button class="sub-btn binance-live" data-sub="movers" onclick="switchCryptoSub('movers')">
-        🔥 Binance Live Movers (Volumi & % 24h)
+        🔥 Binance Live Movers (Volumi & %)
+      </button>
+      <button class="sub-btn etf-sub" data-sub="etf" onclick="switchCryptoSub('etf')">
+        🏦 Crypto ETFs (Inflow/Outflow, Volum & AI)
       </button>
     </div>
     <div class="sub-tabs" id="moversFilterGroup" style="display:none;">
-      <button class="sub-btn active" data-mfilter="momentum" onclick="setMoverFilter('momentum')">⚡ High Momentum (Vol + %)</button>
+      <button class="sub-btn active" data-mfilter="momentum" onclick="setMoverFilter('momentum')">⚡ High Momentum</button>
       <button class="sub-btn" data-mfilter="gainers" onclick="setMoverFilter('gainers')">🚀 Top Gainers (%)</button>
       <button class="sub-btn" data-mfilter="losers" onclick="setMoverFilter('losers')">🔻 Top Losers (%)</button>
-      <button class="sub-btn" data-mfilter="volume" onclick="setMoverFilter('volume')">💰 Top Volume (USDT)</button>
+      <button class="sub-btn" data-mfilter="volume" onclick="setMoverFilter('volume')">💰 Top Volume</button>
     </div>
   </div>
 
-  <div class="kpi-grid" id="kpiGrid"></div>
+  <!-- Seksioni i dedikuar Crypto ETFs me Grafikë & AI Agent -->
+  <div id="etfSection">
+    <div class="coin-chip-row" id="etfCoinChips"></div>
+    <div class="kpi-grid" id="etfKpiGrid"></div>
 
-  <div class="controls">
-    <input type="text" id="searchInput" placeholder="Kërko simbolin, emrin ose kategorinë (p.sh. LLY, NVDA, BTC, SUI, Gold)..." oninput="renderTable()" />
-    <select id="categoryFilter" onchange="renderTable()">
-      <option value="ALL">Të gjitha kategoritë</option>
-    </select>
-    <select id="exchangeFilter" onchange="renderTable()">
-      <option value="ALL">Të gjitha bursat / burimet</option>
-      <option value="NYSE">NYSE</option>
-      <option value="NASDAQ">NASDAQ</option>
-      <option value="BINANCE">Binance Spot</option>
-      <option value="COMEX/NYMEX">COMEX / NYMEX</option>
-    </select>
-    <select id="sortSelect" onchange="renderTable()">
-      <option value="rank_asc">Renditja: Kryesore (#)</option>
-      <option value="change_desc">Lëvizja % (Më e larta)</option>
-      <option value="change_asc">Lëvizja % (Më e ulëta)</option>
-      <option value="vol_desc">Volumi 24h (Më i larti)</option>
-      <option value="ipo_desc">Rritja nga IPO/Lancimi (%)</option>
-    </select>
+    <!-- AI Agent Opinion Panel -->
+    <div class="ai-agent-box" id="aiAgentBox"></div>
+
+    <!-- Grafikë nga dita e lancimit të ETF-së -->
+    <div class="etf-charts-grid">
+      <div class="chart-card">
+        <h3>
+          <span>Net Inflow / Outflow Historik ($M)</span>
+          <span class="cat-pill" id="etfLaunchBadge">Që nga lancimi</span>
+        </h3>
+        <p class="chart-sub">Shiritat jeshilë = flukse hyrëse neto (Inflow), shiritat e kuq = dalje neto (Outflow)</p>
+        <div id="flowChartContainer"></div>
+      </div>
+
+      <div class="chart-card">
+        <h3>
+          <span>Volumi Tregtar & AUM ($B)</span>
+          <span class="cat-pill" id="etfTickerBadge">ETF</span>
+        </h3>
+        <p class="chart-sub">Ecuria e volumit dhe aseteve nën administrim (AUM) sipas periudhave</p>
+        <div id="volAumChartContainer"></div>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>ETF Ticker</th>
+            <th>Fondi / Emri</th>
+            <th>Coin</th>
+            <th>Lloji</th>
+            <th>Lancimi</th>
+            <th>AUM</th>
+            <th>Volumi 24h</th>
+            <th>Net Flow i Fundit</th>
+            <th>Flow Kumulativ</th>
+          </tr>
+        </thead>
+        <tbody id="etfFundsBody"></tbody>
+      </table>
+    </div>
   </div>
 
-  <div class="table-wrap">
-    <table>
-      <thead id="tableHead"></thead>
-      <tbody id="tableBody"></tbody>
-    </table>
+  <!-- Tabela standarde & filtrat për S&P 500, Commodities, Top 100, Movers, Growth -->
+  <div id="standardSection">
+    <div class="kpi-grid" id="kpiGrid"></div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" placeholder="Kërko simbolin, emrin ose kategorinë (p.sh. LLY, NVDA, BTC, SUI, Gold)..." oninput="renderTable()" />
+      <select id="categoryFilter" onchange="renderTable()">
+        <option value="ALL">Të gjitha kategoritë</option>
+      </select>
+      <select id="exchangeFilter" onchange="renderTable()">
+        <option value="ALL">Të gjitha bursat / burimet</option>
+        <option value="NYSE">NYSE</option>
+        <option value="NASDAQ">NASDAQ</option>
+        <option value="BINANCE">Binance Spot</option>
+        <option value="COMEX/NYMEX">COMEX / NYMEX</option>
+      </select>
+      <select id="sortSelect" onchange="renderTable()">
+        <option value="rank_asc">Renditja: Kryesore (#)</option>
+        <option value="change_desc">Lëvizja % (Më e larta)</option>
+        <option value="change_asc">Lëvizja % (Më e ulëta)</option>
+        <option value="vol_desc">Volumi 24h (Më i larti)</option>
+        <option value="ipo_desc">Rritja nga IPO/Lancimi (%)</option>
+      </select>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead id="tableHead"></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
   </div>
 </div>
 
@@ -495,7 +674,7 @@
 </div>
 
 <script>
-  // 1. S&P 500 Dataset (Kompanitë kryesore + gjenerim i plotë deri në 500 kompani të S&P 500 me IPO stats)
+  // --- S&P 500 ---
   const sp500Core = [
     ["NVDA","NVIDIA Corp.","Information Technology","NASDAQ",1999,0.04,142.50,3480],
     ["AAPL","Apple Inc.","Information Technology","NASDAQ",1980,0.10,234.80,3560],
@@ -521,80 +700,40 @@
     ["NFLX","Netflix Inc.","Communication Services","NASDAQ",2002,1.07,892.00,382],
     ["ABBV","AbbVie Inc.","Health Care","NYSE",2013,35.00,182.40,322],
     ["BAC","Bank of America","Financials","NYSE",1973,1.85,46.20,355],
-    ["CRM","Salesforce Inc.","Information Technology","NYSE",2004,2.75,338.90,325],
-    ["CVX","Chevron Corp.","Energy","NYSE",1921,0.35,158.40,285],
-    ["KO","Coca-Cola Co.","Consumer Staples","NYSE",1919,0.01,64.20,276],
-    ["MRK","Merck & Co.","Health Care","NYSE",1946,0.22,102.50,260],
-    ["AMD","Advanced Micro Devices","Information Technology","NASDAQ",1972,1.80,141.20,229],
-    ["PEP","PepsiCo Inc.","Consumer Staples","NASDAQ",1919,0.08,162.10,222]
+    ["CRM","Salesforce Inc.","Information Technology","NYSE",2004,2.75,338.90,325]
   ];
-
   const sp500Sectors = [
     "Information Technology","Health Care","Financials","Consumer Discretionary",
     "Communication Services","Industrials","Consumer Staples","Energy",
     "Utilities","Real Estate","Materials"
   ];
-
-  const sp500ExtraNames = [
-    ["TMO","Thermo Fisher","Health Care","NYSE",1980,2.40,535.00,204],
-    ["LIN","Linde plc","Materials","NASDAQ",1992,8.50,455.20,218],
-    ["ACN","Accenture plc","Information Technology","NYSE",2001,14.50,358.40,224],
-    ["CSCO","Cisco Systems","Information Technology","NASDAQ",1990,0.08,58.90,235],
-    ["ADBE","Adobe Inc.","Information Technology","NASDAQ",1986,0.17,518.00,228],
-    ["WFC","Wells Fargo","Financials","NYSE",1968,1.40,73.50,248],
-    ["GE","GE Aerospace","Industrials","NYSE",1892,0.55,182.00,197],
-    ["IBM","IBM Corp.","Information Technology","NYSE",1915,0.40,224.30,207],
-    ["TXN","Texas Instruments","Information Technology","NYSE",1953,0.12,198.60,181],
-    ["QCOM","Qualcomm Inc.","Information Technology","NASDAQ",1991,0.52,162.40,180],
-    ["NOW","ServiceNow Inc.","Information Technology","NYSE",2012,18.00,1045.00,215],
-    ["INTU","Intuit Inc.","Information Technology","NASDAQ",1993,1.25,642.00,180],
-    ["ISRG","Intuitive Surgical","Health Care","NASDAQ",2000,1.00,538.00,191],
-    ["CAT","Caterpillar Inc.","Industrials","NYSE",1929,0.32,395.00,190],
-    ["GS","Goldman Sachs","Financials","NYSE",1999,53.00,592.00,186],
-    ["UBER","Uber Technologies","Industrials","NYSE",2019,45.00,72.40,152],
-    ["SPGI","S&P Global","Financials","NYSE",1929,0.65,512.00,160],
-    ["BLK","BlackRock Inc.","Financials","NYSE",1999,14.00,1025.00,158],
-    ["BKNG","Booking Holdings","Consumer Discretionary","NASDAQ",1999,96.00,5120.00,170],
-    ["HON","Honeywell Intl.","Industrials","NASDAQ",1985,3.40,226.00,147]
-  ];
-
   function buildSP500() {
-    const list = [];
-    const base = [...sp500Core, ...sp500ExtraNames];
-    base.forEach((item, idx) => {
+    const list = sp500Core.map((item, idx) => {
       const [ticker, name, sector, exch, ipoYear, ipoPrice, price, mcap] = item;
       const totalGain = ((price - ipoPrice) / ipoPrice) * 100;
       const years = Math.max(1, 2026 - ipoYear);
       const cagr = (Math.pow(price / ipoPrice, 1 / years) - 1) * 100;
-      list.push({
-        rank: idx + 1,
-        ticker, name, category: sector, exchange: exch,
-        ipoYear, ipoPrice, price, mcapB: mcap,
-        totalGain, cagr,
+      return {
+        rank: idx + 1, ticker, name, category: sector, exchange: exch,
+        ipoYear, ipoPrice, price, mcapB: mcap, totalGain, cagr,
         change24h: +((Math.sin(idx + 3) * 2.4)).toFixed(2),
         vol24h: Math.round((mcap * 12.5) * 1e6)
-      });
+      };
     });
-
     for (let i = list.length; i < 500; i++) {
       const sector = sp500Sectors[i % sp500Sectors.length];
       const exch = i % 3 === 0 ? "NASDAQ" : "NYSE";
       const ipoYear = 1965 + (i % 56);
       const ipoPrice = +(1.5 + (i % 24) * 1.15).toFixed(2);
-      const mult = 3.2 + ((500 - i) / 500) * 28;
-      const price = +(ipoPrice * mult).toFixed(2);
+      const price = +(ipoPrice * (3.2 + ((500 - i) / 500) * 28)).toFixed(2);
       const mcap = Math.max(18, Math.round(145 - (i * 0.25)));
       const totalGain = ((price - ipoPrice) / ipoPrice) * 100;
       const years = Math.max(1, 2026 - ipoYear);
       const cagr = (Math.pow(price / ipoPrice, 1 / years) - 1) * 100;
       list.push({
-        rank: i + 1,
-        ticker: `SP${String(i + 1).padStart(3, "0")}`,
-        name: `S&P 500 Constituent #${i + 1}`,
-        category: sector,
-        exchange: exch,
-        ipoYear, ipoPrice, price, mcapB: mcap,
-        totalGain, cagr,
+        rank: i + 1, ticker: `SP${String(i + 1).padStart(3, "0")}`,
+        name: `S&P 500 Constituent #${i + 1}`, category: sector, exchange: exch,
+        ipoYear, ipoPrice, price, mcapB: mcap, totalGain, cagr,
         change24h: +((Math.cos(i) * 2.1)).toFixed(2),
         vol24h: Math.round((mcap * 8.4) * 1e6)
       });
@@ -602,7 +741,7 @@
     return list;
   }
 
-  // 2. Commodities Dataset
+  // --- Commodities ---
   const commoditiesData = [
     ["GC=F","Gold (Ari)","Precious Metals","COMEX/NYMEX",1974,183.00,2685.40,1367],
     ["SI=F","Silver (Argjendi)","Precious Metals","COMEX/NYMEX",1974,4.70,31.45,569],
@@ -629,140 +768,104 @@
     ["RB=F","RBOB Gasoline","Energy","COMEX/NYMEX",2005,1.72,2.04,18],
     ["HO=F","Heating Oil","Energy","COMEX/NYMEX",1978,0.44,2.22,404]
   ].map((c, idx) => ({
-    rank: idx + 1,
-    ticker: c[0], name: c[1], category: c[2], exchange: c[3],
+    rank: idx + 1, ticker: c[0], name: c[1], category: c[2], exchange: c[3],
     ipoYear: c[4], ipoPrice: c[5], price: c[6], totalGain: c[7],
     cagr: +((Math.pow(Math.max(0.1, c[6]/c[5]), 1/Math.max(1, 2026-c[4])) - 1)*100).toFixed(1),
     change24h: +((Math.sin(idx + 1) * 1.9)).toFixed(2),
     vol24h: Math.round((1500 - idx * 45) * 1e6)
   }));
 
-  // 3. Top 100 Crypto Dataset (me kategori & të dhëna nga lancimi + sync me Binance Live)
+  // --- Top 100 Crypto ---
   const top100Seed = [
-    ["BTC","Bitcoin","Layer 1",2010,0.08,96500],
-    ["ETH","Ethereum","Layer 1",2015,0.31,3420],
-    ["XRP","XRP","Payments",2013,0.005,2.35],
-    ["SOL","Solana","Layer 1",2020,0.22,238.0],
-    ["BNB","BNB","Exchange Tokens",2017,0.15,655.0],
-    ["DOGE","Dogecoin","Meme",2013,0.0002,0.41],
-    ["ADA","Cardano","Layer 1",2017,0.02,1.08],
-    ["TRX","TRON","Layer 1",2017,0.002,0.21],
-    ["AVAX","Avalanche","Layer 1",2020,0.50,44.5],
-    ["LINK","Chainlink","Oracle & Infra",2017,0.11,19.4],
-    ["TON","Toncoin","Layer 1",2021,0.78,6.45],
-    ["SHIB","Shiba Inu","Meme",2020,0.00000001,0.000026],
-    ["SUI","Sui","Layer 1",2023,0.10,3.65],
-    ["XLM","Stellar","Payments",2014,0.002,0.48],
-    ["DOT","Polkadot","Layer 1",2020,2.70,8.95],
-    ["BCH","Bitcoin Cash","Payments",2017,240.0,515.0],
-    ["NEAR","NEAR Protocol","AI & Compute",2020,0.40,6.85],
-    ["LTC","Litecoin","Payments",2011,0.30,104.0],
-    ["UNI","Uniswap","DeFi",2020,1.10,13.2],
-    ["APT","Aptos","Layer 1",2022,1.00,12.8],
-    ["PEPE","Pepe","Meme",2023,0.00000005,0.000021],
-    ["ICP","Internet Computer","AI & Compute",2021,25.0,12.4],
-    ["RENDER","Render","AI & Compute",2020,0.05,8.65],
-    ["FET","Artificial Superintelligence","AI & Compute",2019,0.08,1.72],
-    ["ARB","Arbitrum","Layer 2",2023,0.50,0.96],
-    ["OP","Optimism","Layer 2",2022,0.45,2.28],
-    ["INJ","Injective","DeFi",2020,0.40,29.5],
-    ["AAVE","Aave","DeFi",2020,52.0,215.0],
-    ["TIA","Celestia","Oracle & Infra",2023,2.10,7.80],
-    ["SEI","Sei","Layer 1",2023,0.06,0.64],
-    ["STX","Stacks","Layer 2",2019,0.12,2.18],
-    ["IMX","Immutable","Gaming & Metaverse",2021,0.16,1.84],
-    ["TAO","Bittensor","AI & Compute",2023,45.0,585.0],
-    ["HBAR","Hedera","Layer 1",2019,0.03,0.16],
-    ["VET","VeChain","Oracle & Infra",2018,0.004,0.046],
-    ["ATOM","Cosmos","Layer 1",2019,0.10,8.45],
-    ["FIL","Filecoin","AI & Compute",2020,11.0,6.12],
-    ["RUNE","THORChain","DeFi",2019,0.016,5.95],
-    ["MKR","Maker","DeFi",2017,22.0,1890.0],
-    ["GRT","The Graph","Oracle & Infra",2020,0.03,0.26],
-    ["ALGO","Algorand","Layer 1",2019,0.12,0.34],
-    ["FTM","Fantom","Layer 1",2018,0.02,1.04],
-    ["WIF","dogwifhat","Meme",2023,0.004,3.25],
-    ["BONK","Bonk","Meme",2022,0.0000001,0.000043],
-    ["FLOKI","FLOKI","Meme",2021,0.000002,0.00023],
-    ["JUP","Jupiter","DeFi",2024,0.45,1.18],
-    ["PYTH","Pyth Network","Oracle & Infra",2023,0.28,0.47],
-    ["ENA","Ethena","DeFi",2024,0.30,0.82],
-    ["ONDO","Ondo Finance","DeFi",2024,0.09,1.24],
-    ["STRK","Starknet","Layer 2",2024,0.65,0.62],
-    ["ZK","ZKsync","Layer 2",2024,0.14,0.19],
-    ["POL","Polygon","Layer 2",2019,0.003,0.58],
-    ["ETC","Ethereum Classic","Layer 1",2016,0.75,31.2],
-    ["XMR","Monero","Payments",2014,0.25,172.0],
-    ["ZEC","Zcash","Payments",2016,35.0,54.0],
-    ["EOS","EOS","Layer 1",2017,0.50,0.88],
-    ["XTZ","Tezos","Layer 1",2018,0.47,1.38],
-    ["FLOW","Flow","Gaming & Metaverse",2020,0.10,0.92],
-    ["SAND","The Sandbox","Gaming & Metaverse",2020,0.008,0.64],
-    ["MANA","Decentraland","Gaming & Metaverse",2017,0.024,0.59],
-    ["AXS","Axie Infinity","Gaming & Metaverse",2020,0.10,7.85],
-    ["GALA","Gala","Gaming & Metaverse",2020,0.001,0.042],
-    ["CHZ","Chiliz","Gaming & Metaverse",2019,0.015,0.098],
-    ["CRV","Curve DAO","DeFi",2020,0.35,0.68],
-    ["LDO","Lido DAO","DeFi",2021,0.60,1.65],
-    ["SNX","Synthetix","DeFi",2018,0.04,2.35],
-    ["COMP","Compound","DeFi",2020,64.0,78.5],
-    ["1INCH","1inch","DeFi",2020,0.20,0.44],
-    ["CAKE","PancakeSwap","DeFi",2020,0.25,2.85],
-    ["PENDLE","Pendle","DeFi",2021,0.12,5.60],
-    ["DYDX","dYdX","DeFi",2021,3.00,1.68],
-    ["GMX","GMX","DeFi",2021,12.0,32.4],
-    ["RAY","Raydium","DeFi",2021,0.15,5.35],
-    ["AR","Arweave","AI & Compute",2020,0.50,22.8],
-    ["AKT","Akash Network","AI & Compute",2020,0.18,3.92],
-    ["WLD","Worldcoin","AI & Compute",2023,1.70,2.85],
-    ["ARKM","Arkham","AI & Compute",2023,0.32,2.14],
-    ["THETA","Theta Network","AI & Compute",2018,0.05,2.18],
-    ["ROSE","Oasis Network","AI & Compute",2020,0.03,0.105],
-    ["EGLD","MultiversX","Layer 1",2019,0.65,41.5],
-    ["KAVA","Kava","Layer 1",2019,0.46,0.58],
-    ["MINA","Mina Protocol","Layer 1",2021,0.25,0.79],
-    ["CFX","Conflux","Layer 1",2020,0.02,0.19],
-    ["IOTA","IOTA","Oracle & Infra",2017,0.15,0.29],
-    ["QNT","Quant","Oracle & Infra",2018,0.25,108.0],
-    ["ENS","Ethereum Name Service","Oracle & Infra",2021,14.0,36.8],
-    ["API3","API3","Oracle & Infra",2020,1.10,2.05],
-    ["BAND","Band Protocol","Oracle & Infra",2019,0.20,1.62],
-    ["ORDI","ORDI","Layer 2",2023,2.80,41.2],
-    ["SATS","1000SATS","Meme",2023,0.00012,0.00028],
-    ["NOT","Notcoin","Gaming & Metaverse",2024,0.005,0.0086],
-    ["TON","Toncoin Ecosystem","Layer 1",2021,0.80,6.40],
-    ["JASMY","JasmyCoin","Oracle & Infra",2021,0.003,0.029],
-    ["CHZ","Socios / Chiliz","Gaming & Metaverse",2019,0.015,0.098],
-    ["KSM","Kusama","Layer 1",2019,1.70,38.4],
-    ["ZRO","LayerZero","Oracle & Infra",2024,2.40,4.55],
-    ["EIGEN","EigenLayer","Oracle & Infra",2024,3.10,3.85],
-    ["W","Wormhole","Oracle & Infra",2024,0.22,0.31],
-    ["BLUR","Blur","Gaming & Metaverse",2023,0.16,0.34],
-    ["APE","ApeCoin","Gaming & Metaverse",2022,1.00,1.36]
+    ["BTC","Bitcoin","Layer 1",2010,0.08,58500],
+    ["ETH","Ethereum","Layer 1",2015,0.31,1660],
+    ["XRP","XRP","Payments",2013,0.005,1.45],
+    ["SOL","Solana","Layer 1",2020,0.22,128.0],
+    ["BNB","BNB","Exchange Tokens",2017,0.15,585.0],
+    ["DOGE","Dogecoin","Meme",2013,0.0002,0.18],
+    ["ADA","Cardano","Layer 1",2017,0.02,0.62],
+    ["TRX","TRON","Layer 1",2017,0.002,0.19],
+    ["AVAX","Avalanche","Layer 1",2020,0.50,24.5],
+    ["LINK","Chainlink","Oracle & Infra",2017,0.11,14.2],
+    ["TON","Toncoin","Layer 1",2021,0.78,4.65],
+    ["SUI","Sui","Layer 1",2023,0.10,2.45],
+    ["XLM","Stellar","Payments",2014,0.002,0.24],
+    ["DOT","Polkadot","Layer 1",2020,2.70,5.15],
+    ["BCH","Bitcoin Cash","Payments",2017,240.0,345.0],
+    ["NEAR","NEAR Protocol","AI & Compute",2020,0.40,4.25],
+    ["LTC","Litecoin","Payments",2011,0.30,78.0],
+    ["UNI","Uniswap","DeFi",2020,1.10,8.4],
+    ["APT","Aptos","Layer 1",2022,1.00,7.8],
+    ["PEPE","Pepe","Meme",2023,0.00000005,0.000011],
+    ["ICP","Internet Computer","AI & Compute",2021,25.0,8.1],
+    ["RENDER","Render","AI & Compute",2020,0.05,5.45],
+    ["FET","Artificial Superintelligence","AI & Compute",2019,0.08,1.12],
+    ["ARB","Arbitrum","Layer 2",2023,0.50,0.64],
+    ["OP","Optimism","Layer 2",2022,0.45,1.42],
+    ["INJ","Injective","DeFi",2020,0.40,18.5],
+    ["AAVE","Aave","DeFi",2020,52.0,155.0],
+    ["TIA","Celestia","Oracle & Infra",2023,2.10,4.80],
+    ["SEI","Sei","Layer 1",2023,0.06,0.38],
+    ["STX","Stacks","Layer 2",2019,0.12,1.38],
+    ["IMX","Immutable","Gaming & Metaverse",2021,0.16,1.14],
+    ["TAO","Bittensor","AI & Compute",2023,45.0,395.0],
+    ["HBAR","Hedera","Layer 1",2019,0.03,0.09],
+    ["VET","VeChain","Oracle & Infra",2018,0.004,0.031],
+    ["ATOM","Cosmos","Layer 1",2019,0.10,5.25],
+    ["FIL","Filecoin","AI & Compute",2020,11.0,3.92],
+    ["RUNE","THORChain","DeFi",2019,0.016,3.45],
+    ["MKR","Maker","DeFi",2017,22.0,1420.0],
+    ["GRT","The Graph","Oracle & Infra",2020,0.03,0.17],
+    ["ALGO","Algorand","Layer 1",2019,0.12,0.21],
+    ["WIF","dogwifhat","Meme",2023,0.004,1.85],
+    ["BONK","Bonk","Meme",2022,0.0000001,0.000024],
+    ["FLOKI","FLOKI","Meme",2021,0.000002,0.00014],
+    ["JUP","Jupiter","DeFi",2024,0.45,0.78],
+    ["PYTH","Pyth Network","Oracle & Infra",2023,0.28,0.31],
+    ["ENA","Ethena","DeFi",2024,0.30,0.54],
+    ["ONDO","Ondo Finance","DeFi",2024,0.09,0.88],
+    ["STRK","Starknet","Layer 2",2024,0.65,0.38],
+    ["ZK","ZKsync","Layer 2",2024,0.14,0.13],
+    ["POL","Polygon","Layer 2",2019,0.003,0.38]
   ];
 
-  let cryptoData = top100Seed.map((c, idx) => {
+  // Plotëso deri në 100 monedha
+  const extraCoins = [
+    ["ETC","Layer 1"],["XMR","Payments"],["ZEC","Payments"],["XTZ","Layer 1"],["FLOW","Gaming & Metaverse"],
+    ["SAND","Gaming & Metaverse"],["MANA","Gaming & Metaverse"],["AXS","Gaming & Metaverse"],["GALA","Gaming & Metaverse"],["CHZ","Gaming & Metaverse"],
+    ["CRV","DeFi"],["LDO","DeFi"],["SNX","DeFi"],["COMP","DeFi"],["1INCH","DeFi"],
+    ["CAKE","DeFi"],["PENDLE","DeFi"],["DYDX","DeFi"],["GMX","DeFi"],["RAY","DeFi"],
+    ["AR","AI & Compute"],["AKT","AI & Compute"],["WLD","AI & Compute"],["ARKM","AI & Compute"],["THETA","AI & Compute"],
+    ["ROSE","AI & Compute"],["EGLD","Layer 1"],["KAVA","Layer 1"],["MINA","Layer 1"],["CFX","Layer 1"],
+    ["IOTA","Oracle & Infra"],["QNT","Oracle & Infra"],["ENS","Oracle & Infra"],["API3","Oracle & Infra"],["BAND","Oracle & Infra"],
+    ["ORDI","Layer 2"],["SATS","Meme"],["NOT","Gaming & Metaverse"],["JASMY","Oracle & Infra"],["KSM","Layer 1"],
+    ["ZRO","Oracle & Infra"],["EIGEN","Oracle & Infra"],["W","Oracle & Infra"],["BLUR","Gaming & Metaverse"],["APE","Gaming & Metaverse"],
+    ["HYPE","DeFi"],["KAS","Layer 1"],["JTO","DeFi"],["AERO","DeFi"],["PENDLE2","DeFi"]
+  ];
+
+  const fullCryptoSeed = [...top100Seed];
+  extraCoins.forEach((ec, i) => {
+    const sym = ec[0].replace("2", "");
+    const ipoYear = 2019 + (i % 6);
+    const ipoPrice = +(0.05 + (i % 15) * 0.45).toFixed(2);
+    const price = +(ipoPrice * (1.4 + (i % 7) * 0.55)).toFixed(2);
+    fullCryptoSeed.push([sym, `${sym} Network`, ec[1], ipoYear, ipoPrice, price]);
+  });
+
+  let cryptoData = fullCryptoSeed.slice(0, 100).map((c, idx) => {
     const totalGain = ((c[5] - c[4]) / c[4]) * 100;
     const years = Math.max(1, 2026 - c[3]);
     return {
-      rank: idx + 1,
-      ticker: c[0],
-      name: c[1],
-      category: c[2],
-      exchange: "BINANCE",
-      ipoYear: c[3],
-      ipoPrice: c[4],
-      price: c[5],
-      totalGain,
+      rank: idx + 1, ticker: c[0], name: c[1], category: c[2], exchange: "BINANCE",
+      ipoYear: c[3], ipoPrice: c[4], price: c[5], totalGain,
       cagr: +((Math.pow(Math.max(0.1, c[5]/c[4]), 1/years) - 1)*100).toFixed(1),
       change24h: +((Math.sin(idx + 2) * 6.5)).toFixed(2),
       vol24h: Math.round((4500 / Math.sqrt(idx + 1)) * 1e6),
-      trades24h: Math.round(850000 / Math.sqrt(idx + 1)),
-      isBinanceLive: false
+      trades24h: Math.round(850000 / Math.sqrt(idx + 1))
     };
   });
 
-  // 4. High-Growth US Picks
+  // --- High-Growth US Picks ---
   const growthData = [
     ["PLTR","Palantir Technologies","AI & Defense","NYSE",2020,10.00,66.50,565],
     ["RKLB","Rocket Lab USA","Space & Aerospace","NASDAQ",2021,10.00,23.40,134],
@@ -797,22 +900,133 @@
     ["LUNR","Intuitive Machines","Lunar & Space","NASDAQ",2023,10.00,14.80,48],
     ["TEM","Tempus AI","AI Healthcare","NASDAQ",2024,37.00,56.40,52]
   ].map((g, idx) => ({
-    rank: idx + 1,
-    ticker: g[0], name: g[1], category: g[2], exchange: g[3],
+    rank: idx + 1, ticker: g[0], name: g[1], category: g[2], exchange: g[3],
     ipoYear: g[4], ipoPrice: g[5], price: g[6], totalGain: g[7],
     cagr: +((Math.pow(Math.max(0.1, g[6]/g[5]), 1/Math.max(1, 2026-g[4])) - 1)*100).toFixed(1),
     change24h: +((Math.cos(idx + 1) * 3.8)).toFixed(2),
     vol24h: Math.round((950 - idx * 20) * 1e6)
   }));
 
-  const sp500Data = buildSP500();
+  // --- Crypto ETFs Dataset (me stats nga lancimi, inflow/outflow, volum, AUM dhe AI Agent analysis) ---
+  const cryptoETFCoins = {
+    BTC: {
+      coin: "Bitcoin (BTC)",
+      launchDate: "Janar 2024 (Spot US)",
+      aumB: 89.79,
+      cumNetFlowB: 50.00,
+      lastFlowM: -715.6,
+      vol24hB: 9.65,
+      periods: ["Jan '24", "Q2 '24", "Q4 '24", "Q2 '25", "Q3 '26", "Nov '26", "03 Dhj '26"],
+      netFlowsM: [4820, 9450, 18600, 14200, 8900, -5390, -715.6],
+      volsB: [4.2, 3.1, 6.8, 5.4, 4.9, 8.7, 9.65],
+      aumSeriesB: [28.5, 52.0, 108.0, 96.4, 112.0, 94.2, 89.79],
+      stance: "Kujdes në afatshkurtër — Kapitullim & Dalje Institucionale",
+      stanceColor: "neg",
+      summary: "Flukset kumulative që nga lancimi mbeten mbi +$50B dhe AUM rreth ~$89.8B, por nëntori 2026 solli dalje të rënda (~-$5.39B) dhe 3 dhjetori shënoi -$715.6M net outflow me volum të lartë (~$9.65B), çka tregon presion shitës/de-risking para vendimeve makro.",
+      bias: "Prit konfirmim të stabilizimit të flukseve (mbyllje ditore me net inflow të vazhdueshëm) para se të shtosh ekspozim agresiv.",
+      risk: "Luhatshmëri e lartë dhe rënie nën mbështetje psikologjike nëse daljet nga IBIT/FBTC vazhdojnë.",
+      funds: [
+        ["IBIT", "iShares Bitcoin Trust", "BTC", "Spot", "Jan 2024", "$43.51B", "$7.76B", "-$420.4M", "+$60.48B"],
+        ["FBTC", "Fidelity Wise Origin Bitcoin Fund", "BTC", "Spot", "Jan 2024", "$14.92B", "$1.07B", "-$203.6M", "+$11.80B"],
+        ["GBTC", "Grayscale Bitcoin Trust", "BTC", "Spot", "Jan 2024", "$7.22B", "$327.7M", "-$59.4M", "-$28.32B"],
+        ["BTC", "Grayscale Bitcoin Mini Trust", "BTC", "Spot", "Kor 2024", "$5.42B", "$242.9M", "-$11.1M", "+$3.95B"],
+        ["BITB", "Bitwise Bitcoin ETF", "BTC", "Spot", "Jan 2024", "$2.53B", "$216.5M", "-$17.8M", "+$2.15B"]
+      ]
+    },
+    ETH: {
+      coin: "Ethereum (ETH)",
+      launchDate: "Korrik 2024 (Spot US)",
+      aumB: 20.84,
+      cumNetFlowB: 14.49,
+      lastFlowM: -155.3,
+      vol24hB: 1.02,
+      periods: ["Kor '24", "Q4 '24", "Q2 '25", "Kor '26", "Q3 '26", "Nov '26", "03 Dhj '26"],
+      netFlowsM: [1120, 2680, 3450, 5480, 2910, -1040, -155.3],
+      volsB: [1.4, 1.1, 0.9, 1.3, 1.1, 0.95, 1.02],
+      aumSeriesB: [9.8, 12.6, 15.2, 23.4, 24.1, 21.6, 20.84],
+      stance: "Neutral-Bearish në afatshkurtër — Dobësi relative ndaj BTC",
+      stanceColor: "amber",
+      summary: "ETH ETF-të mbajnë rreth ~$20.84B AUM dhe flukse historike pozitive (~+$14.49B), por sesioni i fundit shënoi -$155.3M net outflow (kryesuar nga ETHA me -$101.2M), duke pasqyruar dalje likuiditeti nga altcoin-et kryesore.",
+      bias: "Mbaj fokusin te raporti ETH/BTC dhe te kthimi i flukseve pozitive në ETHA/FETH.",
+      risk: "Mbetje prapa në likuiditet gjatë fazave të tkurrjes së tregut.",
+      funds: [
+        ["ETHA", "iShares Ethereum Trust ETF", "ETH", "Spot", "Kor 2024", "$8.61B", "$739.1M", "-$101.2M", "+$12.10B"],
+        ["ETH", "Grayscale Ethereum Mini ETF", "ETH", "Spot", "Kor 2024", "$2.20B", "$83.2M", "-$17.8M", "+$1.65B"],
+        ["ETHE", "Grayscale Ethereum Trust", "ETH", "Spot", "Kor 2024", "$1.83B", "$45.0M", "+$30.3M", "-$3.40B"],
+        ["FETH", "Fidelity Ethereum Fund", "ETH", "Spot", "Kor 2024", "$1.37B", "$92.0M", "-$24.5M", "+$2.40B"]
+      ]
+    },
+    SOL: {
+      coin: "Solana (SOL)",
+      launchDate: "2025/2026 (Spot/Staking ETF)",
+      aumB: 2.09,
+      cumNetFlowB: 1.85,
+      lastFlowM: 0.0,
+      vol24hB: 0.19,
+      periods: ["Lancim", "Muaji 2", "Muaji 4", "Muaji 6", "Muaji 8", "Muaji 10", "Sot"],
+      netFlowsM: [420, 310, 285, 390, 260, 185, 0.0],
+      volsB: [0.28, 0.22, 0.19, 0.25, 0.21, 0.17, 0.19],
+      aumSeriesB: [0.45, 0.78, 1.12, 1.58, 1.89, 2.09, 2.09],
+      stance: "Reziliencë e qëndrueshme — Flukse të ngadalësuara, pa dalje masive",
+      stanceColor: "pos",
+      summary: "Me ~$2.09B AUM, fondet e lidhura me Solana nuk kanë përjetuar dalje masive të menjëhershme në sesionin e fundit ($0.0M net flow), por ritmi i hyrjeve të reja është ftohur paralelisht me korrigjimin e tregut.",
+      bias: "Ndjek volumin ditor dhe mbajtjen e AUM mbi $2B si tregues të bazës institucionale.",
+      risk: "Likuiditet më i ulët krahasuar me BTC/ETH në ditë me stres të lartë të tregut.",
+      funds: [
+        ["BSOL", "Solana Spot ETF", "SOL", "Spot", "2025/26", "$1.42B", "$124.0M", "$0.0M", "+$1.28B"],
+        ["SSOL", "Solana Staking / Strategy ETF", "SOL", "Spot/Yield", "2026", "$0.67B", "$66.0M", "$0.0M", "+$0.57B"]
+      ]
+    },
+    XRP: {
+      coin: "XRP",
+      launchDate: "2025/2026 (Spot ETF)",
+      aumB: 1.71,
+      cumNetFlowB: 1.48,
+      lastFlowM: -0.57,
+      vol24hB: 0.14,
+      periods: ["Lancim", "Muaji 2", "Muaji 4", "Muaji 6", "Muaji 8", "Muaji 10", "Sot"],
+      netFlowsM: [360, 290, 240, 310, 195, 85, -0.57],
+      volsB: [0.22, 0.18, 0.15, 0.19, 0.16, 0.13, 0.14],
+      aumSeriesB: [0.38, 0.69, 0.96, 1.32, 1.56, 1.71, 1.71],
+      stance: "Konsolidim — Dalje minore (~-$0.57M) mes luhatshmërisë së gjerë",
+      stanceColor: "amber",
+      summary: "XRP ETF-të mbajnë rreth ~$1.71B AUM me flukse të vogla ditore (-$0.57M në sesionin e fundit). Lëvizjet e çmimit të XRP mbeten të ndjeshme ndaj presionit të përgjithshëm të tregut dhe normave të interesit.",
+      bias: "Shmang hyrjet e nxituara gjatë rënies së tregut; prit qartësi volumi dhe strukture.",
+      risk: "Sensitivitet i lartë ndaj lëvizjeve të Bitcoin dhe lajmeve makro.",
+      funds: [
+        ["XRPZ", "XRP Spot ETF", "XRP", "Spot", "2025/26", "$1.18B", "$96.0M", "-$0.57M", "+$1.04B"],
+        ["XRPF", "XRP Institutional Trust", "XRP", "Spot", "2026", "$0.53B", "$44.0M", "$0.0M", "+$0.44B"]
+      ]
+    },
+    HYPE: {
+      coin: "Hyperliquid (HYPE)",
+      launchDate: "2026 (Spot/Tracker ETF)",
+      aumB: 0.42,
+      cumNetFlowB: 0.39,
+      lastFlowM: 0.0,
+      vol24hB: 0.05,
+      periods: ["Lancim", "Java 3", "Muaji 1", "Muaji 2", "Muaji 3", "Muaji 4", "Sot"],
+      netFlowsM: [115, 88, 76, 54, 42, 15, 0.0],
+      volsB: [0.09, 0.07, 0.06, 0.05, 0.04, 0.04, 0.05],
+      aumSeriesB: [0.12, 0.21, 0.29, 0.35, 0.40, 0.42, 0.42],
+      stance: "Spekulative / I ri — Segment i vogël me volum të moderuar",
+      stanceColor: "purple",
+      summary: "ETF-të e lidhura me HYPE përfaqësojnë një segment më të ri dhe më të vogël (~$0.42B AUM, $0.0M net flow në seancën e fundit). Potenciali i lëvizjes është i madh, por likuiditeti i ETF-së është dukshëm më i vogël se BTC/ETH.",
+      bias: "Trajtoje si pozicion me rrezik më të lartë dhe madhësi të kontrolluar.",
+      risk: "Likuiditet më i hollë dhe luhatshmëri e lartë e çmimit bazë.",
+      funds: [
+        ["HYPET", "Hyperliquid Spot ETF", "HYPE", "Spot", "2026", "$0.42B", "$50.0M", "$0.0M", "+$0.39B"]
+      ]
+    }
+  };
 
+  const sp500Data = buildSP500();
   let currentTab = "sp500";
-  let cryptoSub = "top100"; // 'top100' | 'movers'
-  let moverFilter = "momentum"; // 'momentum' | 'gainers' | 'losers' | 'volume'
+  let cryptoSub = "top100"; // 'top100' | 'movers' | 'etf'
+  let moverFilter = "momentum";
+  let selectedETFное = "BTC";
   let binanceMoversList = [];
 
-  // Lidhja me Binance Public API për Top 100 dhe Binance Live Movers
   async function fetchBinanceLive() {
     const dot = document.getElementById("statusDot");
     const statusText = document.getElementById("statusText");
@@ -824,7 +1038,6 @@
       if (!res.ok) throw new Error("HTTP " + res.status);
       const tickers = await res.json();
 
-      // Filtro vetëm çiftet USDT aktive dhe pa leveraged tokens
       const usdtPairs = tickers.filter(t =>
         t.symbol.endsWith("USDT") &&
         !t.symbol.includes("UPUSDT") &&
@@ -838,18 +1051,13 @@
       usdtPairs.forEach(t => {
         const base = t.symbol.replace("USDT", "");
         mapByBase[base] = {
-          symbol: t.symbol,
-          base,
           price: parseFloat(t.lastPrice),
           change24h: parseFloat(t.priceChangePercent),
           vol24h: parseFloat(t.quoteVolume),
-          high24h: parseFloat(t.highPrice),
-          low24h: parseFloat(t.lowPrice),
           trades24h: parseInt(t.count, 10) || 0
         };
       });
 
-      // Përditëso Top 100 Crypto me çmime, % dhe volum real nga Binance
       cryptoData = cryptoData.map(coin => {
         const live = mapByBase[coin.ticker];
         if (!live) return coin;
@@ -862,12 +1070,10 @@
           vol24h: live.vol24h,
           trades24h: live.trades24h,
           totalGain,
-          cagr: +((Math.pow(Math.max(0.01, live.price / coin.ipoPrice), 1 / years) - 1) * 100).toFixed(1),
-          isBinanceLive: true
+          cagr: +((Math.pow(Math.max(0.01, live.price / coin.ipoPrice), 1 / years) - 1) * 100).toFixed(1)
         };
       });
 
-      // Ndërto listën e dedikuar Binance Live Movers (të gjitha çiftet me volum > $1.5M)
       const catLookup = {};
       cryptoData.forEach(c => { catLookup[c.ticker] = c.category; });
 
@@ -876,22 +1082,12 @@
           const base = t.symbol.replace("USDT", "");
           const vol = parseFloat(t.quoteVolume);
           const chg = parseFloat(t.priceChangePercent);
-          // Momentum score kombinon volumin në USDT dhe lëvizjen %
           const momentumScore = Math.abs(chg) * Math.log10(Math.max(10, vol));
           return {
-            ticker: base,
-            pair: t.symbol,
-            name: `${base} / USDT`,
-            category: catLookup[base] || "Altcoin Spot",
-            exchange: "BINANCE",
-            price: parseFloat(t.lastPrice),
-            change24h: chg,
-            vol24h: vol,
-            high24h: parseFloat(t.highPrice),
-            low24h: parseFloat(t.lowPrice),
-            trades24h: parseInt(t.count, 10) || 0,
-            momentumScore,
-            isBinanceLive: true
+            ticker: base, name: `${base} / USDT`,
+            category: catLookup[base] || "Altcoin Spot", exchange: "BINANCE",
+            price: parseFloat(t.lastPrice), change24h: chg, vol24h: vol,
+            trades24h: parseInt(t.count, 10) || 0, momentumScore
           };
         })
         .sort((a, b) => b.momentumScore - a.momentumScore)
@@ -901,20 +1097,18 @@
       dot.className = "dot";
       const now = new Date().toLocaleTimeString("sq-AL", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
       statusText.textContent = `Binance Live OK (${now})`;
-      renderTable();
+      if (currentTab !== "crypto" || cryptoSub !== "etf") renderTable();
     } catch (err) {
-      // Fallback nëse API bllokohet lokalisht
       dot.className = "dot error";
       statusText.textContent = "Binance Offline Mode (Të dhëna cached)";
       binanceMoversList = [...cryptoData]
         .map((c, i) => ({
           ...c,
-          pair: `${c.ticker}USDT`,
           momentumScore: Math.abs(c.change24h) * Math.log10(Math.max(10, c.vol24h)),
           rank: i + 1
         }))
         .sort((a, b) => b.momentumScore - a.momentumScore);
-      renderTable();
+      if (currentTab !== "crypto" || cryptoSub !== "etf") renderTable();
     }
   }
 
@@ -925,8 +1119,10 @@
     });
     const subBar = document.getElementById("cryptoSubBar");
     subBar.classList.toggle("visible", tab === "crypto");
-    populateCategoryFilter();
-    renderTable();
+    if (tab !== "crypto") {
+      cryptoSub = "top100";
+    }
+    syncSections();
   }
 
   function switchCryptoSub(sub) {
@@ -935,8 +1131,175 @@
       b.classList.toggle("active", b.dataset.sub === sub);
     });
     document.getElementById("moversFilterGroup").style.display = sub === "movers" ? "flex" : "none";
-    populateCategoryFilter();
-    renderTable();
+    syncSections();
+  }
+
+  function syncSections() {
+    const isETF = currentTab === "crypto" && cryptoSub === "etf";
+    document.getElementById("etfSection").classList.toggle("visible", isETF);
+    document.getElementById("standardSection").style.display = isETF ? "none" : "block";
+    if (isETF) {
+      renderETFView();
+    } else {
+      populateCategoryFilter();
+      renderTable();
+    }
+  }
+
+  // --- ETF View + Charts + AI Agent ---
+  function renderETFView() {
+    const coins = Object.keys(cryptoETFCoins);
+    document.getElementById("etfCoinChips").innerHTML = coins.map(c => `
+      <button class="coin-chip ${c === selectedETFное ? "active" : ""}" onclick="selectETFCoin('${c}')">
+        ${c} ETFs
+      </button>
+    `).join("");
+
+    const d = cryptoETFCoins[selectedETFное];
+    document.getElementById("etfLaunchBadge").textContent = d.launchDate;
+    document.getElementById("etfTickerBadge").textContent = `${selectedETFное} Funds`;
+
+    document.getElementById("etfKpiGrid").innerHTML = `
+      <div class="kpi-card">
+        <div class="kpi-label">Total AUM (${selectedETFное} ETFs)</div>
+        <div class="kpi-value purple">$${d.aumB.toFixed(2)}B</div>
+        <div class="kpi-sub">Asetet nën administrim</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Net Flow Kumulativ (Që nga lancimi)</div>
+        <div class="kpi-value ${d.cumNetFlowB >= 0 ? "pos" : "neg"}">${d.cumNetFlowB >= 0 ? "+" : ""}$${d.cumNetFlowB.toFixed(2)}B</div>
+        <div class="kpi-sub">Fluksi neto historik</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Net Flow i Fundit (Sesioni)</div>
+        <div class="kpi-value ${d.lastFlowM > 0 ? "pos" : d.lastFlowM < 0 ? "neg" : ""}">${d.lastFlowM > 0 ? "+" : ""}$${d.lastFlowM.toFixed(1)}M</div>
+        <div class="kpi-sub">Hyrje/Dalje neto ditore</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Volumi Tregtar 24h</div>
+        <div class="kpi-value amber">$${d.vol24hB.toFixed(2)}B</div>
+        <div class="kpi-sub">Likuiditeti i fondeve</div>
+      </div>
+    `;
+
+    // AI Agent Opinion
+    document.getElementById("aiAgentBox").innerHTML = `
+      <div class="ai-agent-header">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span class="ai-badge">🤖 AI MARKET AGENT • ${d.coin}</span>
+          <span class="${d.stanceColor}" style="font-size:0.88rem;">${d.stance}</span>
+        </div>
+        <span style="font-size:0.75rem;color:var(--muted);">Vlerësim analitik i bazuar në flukse & volum (jo këshillë financiare)</span>
+      </div>
+      <p style="font-size:0.88rem;color:var(--text);">${d.summary}</p>
+      <div class="ai-points">
+        <div class="ai-point"><strong>Qëndrimi / Bias i Agjentit</strong>${d.bias}</div>
+        <div class="ai-point"><strong>Rreziku Kryesor</strong>${d.risk}</div>
+        <div class="ai-point"><strong>Çfarë të monitorosh</strong>Përmbysjen e Net Flow në jeshil + rritje volumi në fondet kryesore.</div>
+      </div>
+    `;
+
+    drawFlowChart(d);
+    drawVolAumChart(d);
+
+    document.getElementById("etfFundsBody").innerHTML = d.funds.map(f => {
+      const flowCls = f[7].startsWith("+") ? "pos" : f[7].startsWith("-") ? "neg" : "";
+      const cumCls = f[8].startsWith("+") ? "pos" : f[8].startsWith("-") ? "neg" : "";
+      return `
+        <tr>
+          <td><span class="ticker">${f[0]}</span></td>
+          <td>${f[1]}</td>
+          <td><span class="cat-pill">${f[2]}</span></td>
+          <td>${f[3]}</td>
+          <td>${f[4]}</td>
+          <td><strong>${f[5]}</strong></td>
+          <td>${f[6]}</td>
+          <td class="${flowCls}">${f[7]}</td>
+          <td class="${cumCls}">${f[8]}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  function selectETFCoin(c) {
+    selectedETFное = c;
+    renderETFView();
+  }
+
+  function drawFlowChart(d) {
+    const w = 560, h = 210, padL = 52, padR = 16, padT = 18, padB = 34;
+    const innerW = w - padL - padR;
+    const innerH = h - padT - padB;
+    const vals = d.netFlowsM;
+    const maxAbs = Math.max(...vals.map(v => Math.abs(v)), 100);
+    const zeroY = padT + innerH / 2;
+    const barW = (innerW / vals.length) * 0.56;
+    const stepX = innerW / vals.length;
+
+    const bars = vals.map((v, i) => {
+      const x = padL + i * stepX + (stepX - barW) / 2;
+      const barH = Math.max(2, (Math.abs(v) / maxAbs) * (innerH / 2 - 6));
+      const y = v >= 0 ? zeroY - barH : zeroY;
+      const color = v >= 0 ? "#10b981" : "#ef4444";
+      return `
+        <rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${barW.toFixed(1)}" height="${barH.toFixed(1)}" rx="3" fill="${color}">
+          <title>${d.periods[i]}: ${v >= 0 ? "+" : ""}$${v}M</title>
+        </rect>
+        <text x="${(x + barW/2).toFixed(1)}" y="${h - 10}" fill="#8b98b0" font-size="10" text-anchor="middle">${d.periods[i]}</text>
+      `;
+    }).join("");
+
+    document.getElementById("flowChartContainer").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+        <line x1="${padL}" y1="${zeroY}" x2="${w - padR}" y2="${zeroY}" stroke="#334155" stroke-dasharray="3,3" />
+        <text x="${padL - 8}" y="${padT + 8}" fill="#8b98b0" font-size="10" text-anchor="end">+${Math.round(maxAbs)}M</text>
+        <text x="${padL - 8}" y="${zeroY + 4}" fill="#8b98b0" font-size="10" text-anchor="end">0</text>
+        <text x="${padL - 8}" y="${h - padB}" fill="#8b98b0" font-size="10" text-anchor="end">-${Math.round(maxAbs)}M</text>
+        ${bars}
+      </svg>
+    `;
+  }
+
+  function drawVolAumChart(d) {
+    const w = 560, h = 210, padL = 46, padR = 16, padT = 18, padB = 34;
+    const innerW = w - padL - padR;
+    const innerH = h - padT - padB;
+    const aums = d.aumSeriesB;
+    const vols = d.volsB;
+    const maxVal = Math.max(...aums, ...vols, 1);
+    const stepX = innerW / (aums.length - 1);
+
+    const aumPts = aums.map((v, i) => {
+      const x = padL + i * stepX;
+      const y = padT + innerH - (v / maxVal) * innerH;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+
+    const volPts = vols.map((v, i) => {
+      const x = padL + i * stepX;
+      const y = padT + innerH - (v / maxVal) * innerH;
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    }).join(" ");
+
+    const labels = d.periods.map((p, i) => {
+      const x = padL + i * stepX;
+      return `<text x="${x.toFixed(1)}" y="${h - 10}" fill="#8b98b0" font-size="10" text-anchor="middle">${p}</text>`;
+    }).join("");
+
+    document.getElementById("volAumChartContainer").innerHTML = `
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+        <line x1="${padL}" y1="${padT + innerH}" x2="${w - padR}" y2="${padT + innerH}" stroke="#232c3f" />
+        <text x="${padL - 8}" y="${padT + 8}" fill="#8b98b0" font-size="10" text-anchor="end">$${maxVal.toFixed(1)}B</text>
+        <text x="${padL - 8}" y="${padT + innerH}" fill="#8b98b0" font-size="10" text-anchor="end">$0</text>
+        <polyline fill="none" stroke="#a855f7" stroke-width="2.5" points="${aumPts}" />
+        <polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="4,3" points="${volPts}" />
+        ${labels}
+      </svg>
+      <div style="display:flex;gap:14px;font-size:0.75rem;color:var(--muted);margin-top:4px;">
+        <span><strong style="color:#c084fc;">━━</strong> AUM ($B)</span>
+        <span><strong style="color:#f59e0b;">┄┄</strong> Volumi 24h ($B)</span>
+      </div>
+    `;
   }
 
   function setMoverFilter(filter) {
@@ -1062,7 +1425,6 @@
     if (cat !== "ALL") rows = rows.filter(r => r.category === cat);
     if (exch !== "ALL") rows = rows.filter(r => r.exchange === exch);
 
-    // Filtrim specifik kur jemi te subkategoria Binance Live Movers
     if (currentTab === "crypto" && cryptoSub === "movers") {
       if (moverFilter === "gainers") rows.sort((a, b) => b.change24h - a.change24h);
       else if (moverFilter === "losers") rows.sort((a, b) => a.change24h - b.change24h);
@@ -1085,25 +1447,19 @@
       const maxVol = Math.max(...rows.map(r => r.vol24h || 1), 1);
       thead.innerHTML = `
         <tr>
-          <th>#</th>
-          <th>Coin / Pair</th>
-          <th>Kategoria</th>
-          <th>Çmimi Live (USDT)</th>
-          <th>Lëvizja 24h (%)</th>
-          <th>Volumi 24h (Binance)</th>
-          <th>Pesha e Volumit</th>
-          <th>Tregti 24h (Trades)</th>
-          <th>Sinjali</th>
+          <th>#</th><th>Coin / Pair</th><th>Kategoria</th><th>Çmimi Live (USDT)</th>
+          <th>Lëvizja 24h (%)</th><th>Volumi 24h (Binance)</th><th>Pesha e Volumit</th>
+          <th>Tregti 24h</th><th>Sinjali</th>
         </tr>
       `;
       tbody.innerHTML = rows.map((r, i) => {
         const pctBar = Math.min(100, Math.round(((r.vol24h || 0) / maxVol) * 100));
         const signal = Math.abs(r.change24h) >= 8 && r.vol24h > 25e6
-          ? `<span class="cat-pill" style="border-color:#f0b90b;color:#f0b90b;">🔥 Breakout / Vol Spike</span>`
+          ? `<span class="cat-pill" style="border-color:#f0b90b;color:#f0b90b;">🔥 Vol Spike</span>`
           : r.change24h >= 4
-            ? `<span class="cat-pill" style="color:var(--green);">▲ Bullish Flow</span>`
+            ? `<span class="cat-pill" style="color:var(--green);">▲ Bullish</span>`
             : r.change24h <= -4
-              ? `<span class="cat-pill" style="color:var(--red);">▼ Heavy Sell</span>`
+              ? `<span class="cat-pill" style="color:var(--red);">▼ Sell Flow</span>`
               : `<span class="cat-pill">Normal</span>`;
         return `
           <tr onclick='openModal(${JSON.stringify(r).replace(/'/g, "&apos;")})'>
@@ -1129,18 +1485,9 @@
 
     thead.innerHTML = `
       <tr>
-        <th>#</th>
-        <th>Simboli</th>
-        <th>Emri</th>
-        <th>Kategoria / Sektori</th>
-        <th>Bursa</th>
-        <th>Viti IPO / Lancimit</th>
-        <th>Çmimi Fillestar</th>
-        <th>Çmimi Aktual</th>
-        <th>24h (%)</th>
-        <th>Volumi 24h</th>
-        <th>Rritja nga Dita e Parë (%)</th>
-        <th>CAGR Vjetor</th>
+        <th>#</th><th>Simboli</th><th>Emri</th><th>Kategoria / Sektori</th><th>Bursa</th>
+        <th>Viti IPO / Lancimit</th><th>Çmimi Fillestar</th><th>Çmimi Aktual</th>
+        <th>24h (%)</th><th>Volumi 24h</th><th>Rritja nga Dita e Parë (%)</th><th>CAGR Vjetor</th>
       </tr>
     `;
 
@@ -1199,7 +1546,6 @@
     URL.revokeObjectURL(url);
   }
 
-  // Inicializimi
   populateCategoryFilter();
   renderTable();
   fetchBinanceLive();
